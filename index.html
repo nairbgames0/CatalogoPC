@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración de codificación de caracteres (tildes, ñ) y vista adaptable a celulares/tablets -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>Nairb Games - Catálogo PC</title>
+    
+    <!-- Fuentes modernas estilo gamer RGB importadas desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           VARIABLES DE COLOR Y ESTILOS BASE (TEMÁTICA PC GAMER RGB)
+           ========================================================= */
+        :root {
+            --color-fondo: #090714;          /* Fondo oscuro con tono violeta profundo */
+            --color-tarjeta: #131026;        /* Fondo de cada tarjeta de juego */
+            --color-pc-morado: #7c3aed;      /* Morado vibrante estilo PC Gaming */
+            --color-neon-magenta: #f43f5e;   /* Rosa/Rojo neón para resaltar efectos */
+            --color-neon-cian: #06b6d4;      /* Cian eléctrico para brillos y bordes */
+            --color-texto: #ffffff;          /* Color blanco para los textos */
+        }
+
+        /* Reseteo de márgenes y rellenos por defecto del navegador */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Diseño general del cuerpo de la página */
+        body {
+            background-color: var(--color-fondo);
+            /* Degradado radial estilo setup PC RGB en la parte superior */
+            background-image: radial-gradient(circle at top center, #25164d 0%, #090714 70%);
+            color: var(--color-texto);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* =========================================================
+           ENCABEZADO SUPERIOR (HEADER)
+           ========================================================= */
+        header {
+            text-align: center;
+            padding: 45px 20px 25px;
+            border-bottom: 2px solid rgba(124, 58, 237, 0.35);
+            background: rgba(9, 7, 20, 0.85);
+            backdrop-filter: blur(12px); /* Efecto vidrio difuminado al hacer scroll */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Título principal "NAIRB GAMES" con degradado RGB */
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--color-neon-cian), #a855f7, var(--color-neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 28px rgba(168, 85, 247, 0.45);
+        }
+
+        header p {
+            color: #a5a1c2;
+            margin-top: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* =========================================================
+           CUADRÍCULA DEL CATÁLOGO (GRID PARA 16 JUEGOS)
+           ========================================================= */
+        .catalogo-contenedor {
+            max-width: 1380px;
+            margin: 45px auto;
+            padding: 0 20px;
+            /* Organiza las 16 tarjetas en columnas automáticas según el ancho de pantalla */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 28px;
+        }
+
+        /* =========================================================
+           TARJETA DE CADA JUEGO Y EFECTOS VISUALES
+           ========================================================= */
+        .juego-card {
+            background-color: var(--color-tarjeta);
+            border-radius: 16px;
+            overflow: hidden; /* Evita que la imagen sobresalga de las esquinas redondeadas */
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            /* Animación suave para el movimiento y brillo al pasar el mouse */
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        /* Efecto al pasar el cursor (mouse) sobre la tarjeta */
+        .juego-card:hover {
+            transform: translateY(-12px); /* Eleva la tarjeta hacia arriba */
+            border-color: var(--color-neon-cian); /* Ilumina el borde en cian neón */
+            box-shadow: 0 15px 38px rgba(124, 58, 237, 0.35); /* Resplandor exterior RGB */
+        }
+
+        /* Marco de la imagen de presentación */
+        .imagen-contenedor {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            overflow: hidden;
+            background-color: #06050d;
+        }
+
+        /* Estilo de la imagen de portada */
+        .imagen-contenedor img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ajusta la imagen sin deformarla */
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        /* Efecto zoom y mayor brillo en la imagen al pasar el mouse por la tarjeta */
+        .juego-card:hover .imagen-contenedor img {
+            transform: scale(1.1);
+            filter: brightness(1.08);
+        }
+
+        /* Etiqueta flotante "PC" en la esquina superior izquierda */
+        .etiqueta-pc {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: linear-gradient(45deg, var(--color-pc-morado), var(--color-neon-magenta));
+            color: white;
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 5px 12px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+            letter-spacing: 1.5px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Contenedor de título, género y botón */
+        .juego-info {
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .juego-info h2 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .juego-genero {
+            font-size: 0.85rem;
+            color: #9b95bd;
+            margin-bottom: 18px;
+        }
+
+        /* =========================================================
+           BOTÓN DE DESCARGA LLAMATIVO
+           ========================================================= */
+        .btn-descargar {
+            display: inline-block;
+            width: 100%;
+            padding: 13px 18px;
+            background: linear-gradient(45deg, var(--color-pc-morado), #ec4899);
+            color: white;
+            text-decoration: none; /* Quita el subrayado típico de los enlaces */
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Efecto neón brillante al pasar el cursor sobre el botón */
+        .btn-descargar:hover {
+            background: linear-gradient(45deg, var(--color-neon-cian), #38bdf8);
+            color: #06050d;
+            box-shadow: 0 0 24px var(--color-neon-cian);
+            transform: scale(1.03);
+        }
+
+        /* =========================================================
+           PIE DE PÁGINA (FOOTER)
+           ========================================================= */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #746e94;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header>
+        <h1>NAIRB GAMES</h1>
+        <p>Catálogo Clásico y Popular de Juegos para PC</p>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DEL CATÁLOGO -->
+    <main class="catalogo-contenedor">
+
+        <!-- =========================================================
+             JUEGO 1: LEFT 4 DEAD 2
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <!-- Cambia el enlace en src="..." si deseas usar tu propia imagen -->
+                <img src="https://upload.wikimedia.org/wikipedia/en/b/ba/Left4Dead2.jpg" alt="Portada Left 4 Dead 2">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Left 4 Dead 2</h2>
+                    <p class="juego-genero">Shooter • Zombis • Cooperativo</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://drive.google.com/file/d/19gHH1-zB59muyjOwkTYsIlgs0TCZahwU/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 2: UN VECINO INFERNAL
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6bh1kGI3MoqSgFB3AQk_rhMFQtj1rTCg2z0k3kM2oRKS8EV6Bt8rwFDk&s=10" alt="Portada Un Vecino Infernal">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Un Vecino Infernal</h2>
+                    <p class="juego-genero">Estrategia • Humor • Sigilo</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://drive.google.com/file/d/101bhAKM0xnQnD6fIhZIZRspoT2kZ7kpP/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 3: UN VECINO INFERNAL 2
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr0or4XCTN5G4NsvHFVJ2AbJy2oQT5zOo6EYIbmvjuXA&s=10" alt="Portada Un Vecino Infernal 2">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Un Vecino Infernal 2</h2>
+                    <p class="juego-genero">Estrategia • Humor • Aventura</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://drive.google.com/file/d/101bhAKM0xnQnD6fIhZIZRspoT2kZ7kpP/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 4: WARCRAFT III
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://upload.wikimedia.org/wikipedia/en/6/66/WarcraftIII.jpg" alt="Portada Warcraft III">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Warcraft III</h2>
+                    <p class="juego-genero">Estrategia en Tiempo Real • Fantasía</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://drive.google.com/file/d/11VWP_skCQZ0x5jdGaL1lC4hpMSG7_oMI/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 5: CALL OF DUTY
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://store-images.s-microsoft.com/image/apps.30472.13966330883349940.9a0bbc3f-3231-4a17-ab16-55eb671f1755.d9aecc85-6637-4e56-a359-009944a02940" alt="Portada Call of Duty">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Call of Duty</h2>
+                    <p class="juego-genero">Shooter • Acción Bélica • Primera Persona</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://drive.google.com/file/d/13VBzHIUeLx5rRiWBCHo6JR6mloHD952p/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 6: ARMY MEN
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS62MrtQbkJZKRHqpPDu1QbtT4deIcrQy4eJAuk9j0FTJ_7usoYlwWIF_eN&s=10" alt="Portada Army Men">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Army Men</h2>
+                    <p class="juego-genero">Acción • Táctica • Clásico</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://www.mediafire.com/file/wu9z03v5v6vfelp/ARMY_MEN_1998_RPK_SPA.rar/file" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 7: COUNTER-STRIKE
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://upload.wikimedia.org/wikipedia/en/6/67/Counter-Strike_Box.jpg" alt="Portada Counter-Strike">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Counter-Strike</h2>
+                    <p class="juego-genero">Shooter Táctico • Multijugador • Acción</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://www.mediafire.com/file/zgvyth5r0cx5d9g/COUNTER_STRK_COND_ZERO_RPK_SPA.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 8: HALF-LIFE
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://upload.wikimedia.org/wikipedia/en/f/fa/Half-Life_Cover_Art.jpg" alt="Portada Half-Life">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Half-Life</h2>
+                    <p class="juego-genero">Shooter • Ciencia Ficción • Aventura</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://download1586.mediafire.com/gzzdlqjghxwgFXwOjPM1RjrJgxgnwrymdtXiL2urfnlzoCKpTXcPTQNnehqtvknKPgOc8CqEU5PTmsTRWXyMpM36PsZt6J0CBsECjaoDy61hdqhKFpQhq97WvBH0Rnx53QI7ITYqdCCSdn5h-YV237Y1YNeeYcuGvnIUH_35NeeMhw/azv2b37l5ljc3tp/HALF-LFE_ISO_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 9: PRO EVOLUTION SOCCER 2008 (PES 08)
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://upload.wikimedia.org/wikipedia/en/5/55/Pro_Evolution_Soccer_2008.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Portada Pro Evolution Soccer 08">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Pro Evolution Soccer 08</h2>
+                    <p class="juego-genero">Deportes • Fútbol • Simulación</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://www.mediafire.com/file/x7al50xu33bdvcn/PRO-EV-SCCR08_RPK_MULTI6.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 10: MINECRAFT
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdNo7jF3hnC31NHTKCdKDWEFTHDPZz-ifaeJiyRlQpbm-FyKiDbSWGOI8&s=10" alt="Portada Minecraft">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Minecraft</h2>
+                    <p class="juego-genero">Sandbox • Construcción • Supervivencia</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="#" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 11: GEOMETRY DASH
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://m.media-amazon.com/images/M/MV5BNjIzN2YwYmMtYzU4Mi00M2U1LTgyM2ItMzM3MTI0MTVmY2M0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Portada Geometry Dash">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Geometry Dash</h2>
+                    <p class="juego-genero">Plataformas • Ritmo • Arcade</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="#" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 12: TRANSFORMERS
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUHD_uTF7uMBU4z_DxqhNF7RIoD3JRUD-rWLJwRUD2ZljpmCAXxa5SkqG4&s=10" alt="Portada Transformers">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Transformers</h2>
+                    <p class="juego-genero">Acción • Ciencia Ficción • Robots</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://www.mediafire.com/file/2g6e3mry4dlgblv/TRANSF2_VENG_CAlDOS_RPK_SPA.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 13: PLANTAS VS ZOMBIES
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEbRWcMZlV1i6vlqanYG1Hs4U4XSf9rE0Kabap1adM7Q&s=10g" alt="Portada Plantas vs Zombies">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Plantas vs Zombies</h2>
+                    <p class="juego-genero">Tower Defense • Estrategia • Casual</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="#" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 14: PLANTAS VS ZOMBIES 2
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://img.utdstc.com/icon/889/533/8895331dfa5d196b0447dae5849a66c663080e5931a36e3909586fae09d5d238:600" alt="Portada Plantas vs Zombies 2">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>Plantas vs Zombies 2</h2>
+                    <p class="juego-genero">Tower Defense • Estrategia • Aventura</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="#" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 15: THE HOUSE OF THE DEAD
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://m.media-amazon.com/images/M/MV5BMmFjYzc4OGYtMzMyOC00MDEwLWFjYzEtMTk1ZDliMWRkYTdiXkEyXkFqcGc@._V1_.jpg" alt="Portada The House of the Dead">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>The House of the Dead</h2>
+                    <p class="juego-genero">Arcade • Shooter • Terror</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://www.mediafire.com/file/8dpuqtn7equboo0/THE_HOS_DED1_RPK_FX_SPA.rar/file" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             JUEGO 16: GTA VICE CITY
+             ========================================================= -->
+        <article class="juego-card">
+            <div class="imagen-contenedor">
+                <span class="etiqueta-pc">PC</span>
+                <img src="https://upload.wikimedia.org/wikipedia/en/c/ce/Vice-city-cover.jpg" alt="Portada GTA Vice City">
+            </div>
+            <div class="juego-info">
+                <div>
+                    <h2>GTA Vice City</h2>
+                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
+                </div>
+                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
+                <a href="https://drive.google.com/file/d/1MCQ0TSDsX5IPMx3dyAAfFIPrwg1Uh7MS/view?ts=6af8d7f4" target="_blank" class="btn-descargar">⬇ Descargar</a>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>© 2025 Nairb Games - Catálogo PC. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
