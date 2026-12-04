@@ -1,997 +1,2047 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <!-- Configuración de codificación de caracteres (tildes, ñ) y vista adaptable a celulares/tablets -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Título que aparece en la pestaña del navegador -->
-    <title>Nairb Games - Catálogo PC</title>
-    
-    <!-- Fuentes modernas estilo gamer RGB importadas desde Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
+    <title>Nairb Games - Game Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* =========================================================
-           VARIABLES DE COLOR Y ESTILOS BASE (TEMÁTICA PC GAMER RGB)
-           ========================================================= */
         :root {
-            --color-fondo: #090714;          /* Fondo oscuro con tono violeta profundo */
-            --color-tarjeta: #131026;        /* Fondo de cada tarjeta de juego */
-            --color-pc-morado: #7c3aed;      /* Morado vibrante estilo PC Gaming */
-            --color-neon-magenta: #f43f5e;   /* Rosa/Rojo neón para resaltar efectos */
-            --color-neon-cian: #06b6d4;      /* Cian eléctrico para brillos y bordes */
-            --color-texto: #ffffff;          /* Color blanco para los textos */
+            --bg-dark: #070913;
+            --accent-blue: #38bdf8;
+            --accent-purple: #8b5cf6;
+            --accent-gold: #facc15;
+            --accent-red: #f87171;
+            --glass-bg: rgba(15, 20, 36, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1;
         }
 
-        /* Reseteo de márgenes y rellenos por defecto del navegador */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        /* Diseño general del cuerpo de la página */
         body {
-            background-color: var(--color-fondo);
-            /* Degradado radial estilo setup PC RGB en la parte superior */
-            background-image: radial-gradient(circle at top center, #25164d 0%, #090714 70%);
-            color: var(--color-texto);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             font-family: 'Poppins', sans-serif;
             min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
         }
 
         /* =========================================================
-           ENCABEZADO SUPERIOR (HEADER)
+           PANTALLA 0: ACCESO CON CLAVE DESDE EL INICIO
            ========================================================= */
-        header {
-            text-align: center;
-            padding: 45px 20px 25px;
-            border-bottom: 2px solid rgba(124, 58, 237, 0.35);
-            background: rgba(9, 7, 20, 0.85);
-            backdrop-filter: blur(12px); /* Efecto vidrio difuminado al hacer scroll */
-            position: sticky;
-            top: 0;
-            z-index: 100;
+        #access-gate-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.16), transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.18), transparent 55%),
+                rgba(5, 7, 16, 0.94);
+            backdrop-filter: blur(14px);
+            transition: opacity 0.35s ease;
         }
 
-        /* Título principal "NAIRB GAMES" con degradado RGB */
-        header h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 3rem;
-            letter-spacing: 4px;
+        #access-gate-screen.hidden {
+            display: none;
+        }
+
+        .gate-card {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px;
+            padding: 32px 28px;
+            text-align: center;
+            box-shadow: 0 24px 65px rgba(0, 0, 0, 0.85), 0 0 30px rgba(56, 189, 248, 0.15);
+        }
+
+        .gate-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            background: linear-gradient(90deg, var(--color-neon-cian), #a855f7, var(--color-neon-magenta));
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .gate-card h2 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .gate-card p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .gate-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .gate-input {
+            width: 100%;
+            background: rgba(7, 9, 19, 0.9);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 13px 16px;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            text-align: center;
+            text-transform: uppercase;
+            outline: none;
+            user-select: text;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .gate-input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+        }
+
+        .gate-submit-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+            color: #ffffff;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .gate-submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(56, 189, 248, 0.35);
+        }
+
+        .gate-error {
+            min-height: 20px;
+            margin-top: 12px;
+            font-size: 0.82rem;
+            color: var(--accent-red);
+            font-weight: 500;
+        }
+
+        /* =========================================================
+           FONDO DINÁMICO A PANTALLA COMPLETA
+           ========================================================= */
+        .dynamic-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.55s ease-in-out, transform 0.8s ease;
+            filter: blur(18px) brightness(0.42) saturate(1.25);
+            transform: scale(1.08);
+        }
+
+        .dynamic-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 75% 30%, rgba(15, 23, 42, 0.25) 0%, rgba(7, 9, 19, 0.88) 70%),
+                linear-gradient(to top, #070913 8%, rgba(7, 9, 19, 0.45) 50%, rgba(7, 9, 19, 0.75) 100%);
+        }
+
+        /* =========================================================
+           PANTALLA 1: SELECTOR DE CONSOLAS (ESTILO VIDEO)
+           ========================================================= */
+        #console-selector-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 36px 36px;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        #console-selector-screen.hidden {
+            display: none;
+        }
+
+        .selector-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+        }
+
+        .brand-logo span {
+            background: linear-gradient(90deg, #38bdf8, #a855f7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 28px rgba(168, 85, 247, 0.45);
         }
 
-        header p {
-            color: #a5a1c2;
-            margin-top: 8px;
+        .top-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 7px 15px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.25s ease;
+        }
+
+        .pill-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .selector-center {
+            text-align: center;
+            margin: auto 0;
+        }
+
+        .selector-center h1 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .consoles-wrapper {
+            position: relative;
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .consoles-carousel {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 24px 16px;
+            scrollbar-width: none;
+        }
+
+        .consoles-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .console-card {
+            flex: 0 0 185px;
+            height: 295px;
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .console-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(5, 8, 20, 0.95) 12%, rgba(5, 8, 20, 0.25) 60%, rgba(5, 8, 20, 0.4) 100%);
+        }
+
+        .console-card:hover,
+        .console-card.active {
+            transform: scale(1.08) translateY(-6px);
+            border-color: #ffffff;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75), 0 0 22px rgba(56, 189, 248, 0.45);
+            z-index: 5;
+        }
+
+        .console-card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.68rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            color: #93c5fd;
+            z-index: 2;
+        }
+
+        .console-card-content {
+            position: relative;
+            z-index: 2;
+            padding: 16px 12px;
+            text-align: center;
+        }
+
+        .console-card-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        }
+
+        .console-card-sub {
+            font-size: 0.75rem;
+            color: #cbd5e1;
+        }
+
+        .carousel-nav-btn {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .carousel-nav-btn:hover {
+            background: #ffffff;
+            color: #070913;
+        }
+
+        .btn-open-library {
+            margin-top: 26px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #090d16;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-open-library:hover {
+            background: #ffffff;
+            transform: scale(1.04);
         }
 
         /* =========================================================
-           CUADRÍCULA DEL CATÁLOGO (GRID PARA 16 JUEGOS)
+           PANTALLA 2: LAUNCHER / CATÁLOGO PRINCIPAL (ESTILO VIDEO)
            ========================================================= */
-        .catalogo-contenedor {
-            max-width: 1380px;
-            margin: 45px auto;
-            padding: 0 20px;
-            /* Organiza las 16 tarjetas en columnas automáticas según el ancho de pantalla */
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 28px;
-        }
-
-        /* =========================================================
-           TARJETA DE CADA JUEGO Y EFECTOS VISUALES
-           ========================================================= */
-        .juego-card {
-            background-color: var(--color-tarjeta);
-            border-radius: 16px;
-            overflow: hidden; /* Evita que la imagen sobresalga de las esquinas redondeadas */
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        #launcher-screen {
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            /* Animación suave para el movimiento y brillo al pasar el mouse */
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            padding: 18px 34px 22px;
         }
 
-        /* Efecto al pasar el cursor (mouse) sobre la tarjeta */
-        .juego-card:hover {
-            transform: translateY(-12px); /* Eleva la tarjeta hacia arriba */
-            border-color: var(--color-neon-cian); /* Ilumina el borde en cian neón */
-            box-shadow: 0 15px 38px rgba(124, 58, 237, 0.35); /* Resplandor exterior RGB */
+        #launcher-screen.hidden {
+            display: none;
         }
 
-        /* Marco de la imagen de presentación */
-        .imagen-contenedor {
-            position: relative;
-            width: 100%;
-            height: 340px;
+        .launcher-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-consoles-back {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-consoles-back:hover {
+            background: #fff;
+            color: #070913;
+        }
+
+        .platform-tabs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            max-width: 680px;
+            padding: 4px 0;
+            scrollbar-width: none;
+        }
+
+        .platform-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .platform-tab {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .platform-tab:hover {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+        }
+
+        .platform-tab.active {
+            background: #ffffff;
+            color: #090d16;
+            border-color: #ffffff;
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.4);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+        }
+
+        .hero-stage {
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 32px;
+            align-items: center;
+            margin: 18px 0;
+        }
+
+        .hero-info {
+            max-width: 620px;
+        }
+
+        .hero-platform-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(124, 58, 237, 0.35);
+            border: 1px solid rgba(167, 139, 250, 0.45);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 2.75rem;
+            font-weight: 700;
+            line-height: 1.12;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+        }
+
+        .hero-meta {
+            font-size: 0.92rem;
+            color: #38bdf8;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .hero-description {
+            font-size: 0.94rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            max-width: 540px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-download {
+            background: linear-gradient(90deg, #ffffff, #e2e8f0);
+            color: #090d16;
+            text-decoration: none;
+            padding: 11px 26px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary-download:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.7);
+            background: #38bdf8;
+            color: #050814;
+        }
+
+        .btn-secondary-glass {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary-glass:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .status-line {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .hero-media-area {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .media-cards-row {
+            display: flex;
+            align-items: stretch;
+            gap: 14px;
+        }
+
+        .preview-box {
+            width: 310px;
+            height: 195px;
+            border-radius: 12px;
             overflow: hidden;
-            background-color: #06050d;
+            position: relative;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            background: #050814;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
         }
 
-        /* Estilo de la imagen de portada */
-        .imagen-contenedor img {
+        .preview-box img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* Ajusta la imagen sin deformarla */
-            transition: transform 0.5s ease, filter 0.5s ease;
+            object-fit: cover;
+            animation: slowPan 12s infinite alternate ease-in-out;
         }
 
-        /* Efecto zoom y mayor brillo en la imagen al pasar el mouse por la tarjeta */
-        .juego-card:hover .imagen-contenedor img {
-            transform: scale(1.1);
-            filter: brightness(1.08);
+        @keyframes slowPan {
+            0% { transform: scale(1.02) translate(0, 0); }
+            100% { transform: scale(1.16) translate(-2%, -2%); }
         }
 
-        /* Etiqueta flotante "PC" en la esquina superior izquierda */
-        .etiqueta-pc {
+        .preview-badge {
             position: absolute;
-            top: 14px;
-            left: 14px;
-            background: linear-gradient(45deg, var(--color-pc-morado), var(--color-neon-magenta));
-            color: white;
-            font-weight: 800;
-            font-size: 0.78rem;
-            padding: 5px 12px;
-            border-radius: 6px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
-            letter-spacing: 1.5px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            top: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            color: #e2e8f0;
+            backdrop-filter: blur(6px);
         }
 
-        /* Contenedor de título, género y botón */
-        .juego-info {
-            padding: 20px;
-            text-align: center;
+        .preview-caption {
+            position: absolute;
+            bottom: 0;
+            inset-x: 0;
+            padding: 18px 12px 8px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            font-size: 0.75rem;
+            color: #cbd5e1;
             display: flex;
-            flex-direction: column;
-            flex-grow: 1;
             justify-content: space-between;
+            align-items: center;
         }
 
-        .juego-info h2 {
-            font-size: 1.25rem;
-            margin-bottom: 6px;
+        .cover-box {
+            width: 138px;
+            height: 195px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75);
+            flex-shrink: 0;
+        }
+
+        .cover-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .quick-toolbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tool-chip {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tool-chip:hover,
+        .tool-chip.active {
+            background: rgba(56, 189, 248, 0.25);
+            border-color: #38bdf8;
             color: #ffffff;
         }
 
-        .juego-genero {
+        .shelf-section {
+            margin-top: 6px;
+        }
+
+        .shelf-controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .shelf-title {
             font-size: 0.85rem;
-            color: #9b95bd;
-            margin-bottom: 18px;
+            color: #cbd5e1;
+            font-weight: 500;
         }
 
-        /* =========================================================
-           BOTÓN DE DESCARGA LLAMATIVO
-           ========================================================= */
-        .btn-descargar {
-            display: inline-block;
+        .search-filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-input {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            width: 220px;
+            outline: none;
+            user-select: text;
+            transition: border-color 0.2s ease, width 0.25s ease;
+        }
+
+        .search-input:focus {
+            border-color: #38bdf8;
+            width: 260px;
+        }
+
+        .genre-select {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .games-shelf {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding: 10px 4px 14px;
+            scroll-behavior: smooth;
+        }
+
+        .games-shelf::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .games-shelf::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: 10px;
+        }
+
+        .games-shelf.grid-mode {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            max-height: 44vh;
+            overflow-y: auto;
+        }
+
+        .game-tile {
+            flex: 0 0 152px;
+            height: 205px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            background: #0f172a;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .games-shelf.grid-mode .game-tile {
             width: 100%;
-            padding: 13px 18px;
-            background: linear-gradient(45deg, var(--color-pc-morado), #ec4899);
-            color: white;
-            text-decoration: none; /* Quita el subrayado típico de los enlaces */
+            height: 230px;
+        }
+
+        .game-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .game-tile::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(5, 8, 20, 0.92) 8%, transparent 55%);
+        }
+
+        .game-tile:hover,
+        .game-tile.selected {
+            transform: translateY(-7px) scale(1.04);
+            border-color: var(--accent-gold);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8), 0 0 16px rgba(250, 204, 21, 0.45);
+        }
+
+        .game-tile:hover img {
+            transform: scale(1.07);
+        }
+
+        .tile-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0, 0, 0, 0.72);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 5px;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .tile-title {
+            position: absolute;
+            bottom: 8px;
+            left: 9px;
+            right: 9px;
+            font-size: 0.76rem;
             font-weight: 600;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
+            line-height: 1.2;
+            color: #fff;
+            z-index: 2;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
-        /* Efecto neón brillante al pasar el cursor sobre el botón */
-        .btn-descargar:hover {
-            background: linear-gradient(45deg, var(--color-neon-cian), #38bdf8);
-            color: #06050d;
-            box-shadow: 0 0 24px var(--color-neon-cian);
-            transform: scale(1.03);
-        }
-
-        /* =========================================================
-           PIE DE PÁGINA (FOOTER)
-           ========================================================= */
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 50px;
+        .bottom-hints {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
-            color: #746e94;
-            font-size: 0.9rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hints-keys {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .key-cap {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 1px 7px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 6, 15, 0.82);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            max-width: 640px;
+            width: 100%;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+        }
+
+        .modal-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .modal-close {
+            align-self: flex-end;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        @media (max-width: 960px) {
+            .hero-stage {
+                grid-template-columns: 1fr;
+            }
+            .hero-media-area {
+                align-items: flex-start;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .modal-card {
+                grid-template-columns: 1fr;
+            }
+            .modal-card img {
+                height: 220px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- ENCABEZADO PRINCIPAL -->
-    <header>
-        <h1>NAIRB GAMES</h1>
-        <p>Catálogo Clásico y Popular de Juegos para PC</p>
-    </header>
+    <!-- =========================================================
+         PANTALLA 0: ACCESO CON CLAVE DESDE EL INICIO
+         ========================================================= -->
+    <div id="access-gate-screen">
+        <div class="gate-card">
+            <span class="gate-badge">🔐 Acceso Restringido</span>
+            <h2>Nairb Games</h2>
+            <p>Ingresa tu clave de acceso para desbloquear el catálogo de juegos retro PC.</p>
+            <form class="gate-input-group" onsubmit="handleAccessSubmit(event)">
+                <input
+                    type="text"
+                    id="accessKeyInput"
+                    class="gate-input"
+                    placeholder="EJ. XDXDX-0000-AAA1"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" class="gate-submit-btn">Desbloquear catálogo</button>
+            </form>
+            <div class="gate-error" id="accessError"></div>
+        </div>
+    </div>
 
-    <!-- CONTENEDOR PRINCIPAL DEL CATÁLOGO -->
-    <main class="catalogo-contenedor">
+    <!-- FONDO DINÁMICO -->
+    <div class="dynamic-bg" id="dynamicBg"></div>
+    <div class="dynamic-overlay"></div>
 
-        <!-- =========================================================
-             JUEGO 1: LEFT 4 DEAD 2
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <!-- Cambia el enlace en src="..." si deseas usar tu propia imagen -->
-                <img src="https://upload.wikimedia.org/wikipedia/en/b/ba/Left4Dead2.jpg" alt="Portada Left 4 Dead 2">
+    <!-- =========================================================
+         PANTALLA 1: ELIGE UNA CONSOLA (COMO AL INICIO DEL VIDEO)
+         ========================================================= -->
+    <section id="console-selector-screen">
+        <div class="selector-topbar">
+            <div class="brand-logo">🎮 <span>NAIRB</span> RETRO GAMES PC</div>
+            <div class="top-controls">
+                <button class="pill-btn" onclick="openLauncher('PC')">Ir directo a PC</button>
+                <button class="pill-btn" onclick="openLauncher('ALL')">Biblioteca completa</button>
+                <button class="pill-btn" onclick="lockAccess()">🔒 Cerrar sesión</button>
             </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Left 4 Dead 2</h2>
-                    <p class="juego-genero">Shooter • Zombis • Cooperativo</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/19gHH1-zB59muyjOwkTYsIlgs0TCZahwU/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        </div>
 
-        <!-- =========================================================
-             JUEGO 2: UN VECINO INFERNAL
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6bh1kGI3MoqSgFB3AQk_rhMFQtj1rTCg2z0k3kM2oRKS8EV6Bt8rwFDk&s=10" alt="Portada Un Vecino Infernal">
+        <div class="selector-center">
+            <h1>Selecciona tu Juego preferido</h1>
+            <div class="consoles-wrapper">
+                <button class="carousel-nav-btn" onclick="scrollConsoles(-1)">❮</button>
+                <div class="consoles-carousel" id="consolesCarousel"></div>
+                <button class="carousel-nav-btn" onclick="scrollConsoles(1)">❯</button>
             </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Un Vecino Infernal</h2>
-                    <p class="juego-genero">Estrategia • Humor • Sigilo</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/101bhAKM0xnQnD6fIhZIZRspoT2kZ7kpP/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+            <button class="btn-open-library" onclick="openSelectedConsole()">Abrir biblioteca</button>
+        </div>
 
-        <!-- =========================================================
-             JUEGO 3: UN VECINO INFERNAL 2
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr0or4XCTN5G4NsvHFVJ2AbJy2oQT5zOo6EYIbmvjuXA&s=10" alt="Portada Un Vecino Infernal 2">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Un Vecino Infernal 2</h2>
-                    <p class="juego-genero">Estrategia • Humor • Aventura</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/101bhAKM0xnQnD6fIhZIZRspoT2kZ7kpP/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        <div style="text-align:center; font-size:0.78rem; color:#94a3b8;">
+            Usa las flechas ◀ ▶ o haz clic en una plataforma para explorar el catálogo de juegos retro PC
+        </div>
+    </section>
 
-        <!-- =========================================================
-             JUEGO 4: WARCRAFT III
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/6/66/WarcraftIII.jpg" alt="Portada Warcraft III">
+    <!-- =========================================================
+         PANTALLA 2: LAUNCHER DE CATÁLOGO (ESTILO VIDEO)
+         ========================================================= -->
+    <section id="launcher-screen" class="hidden">
+        <header class="launcher-header">
+            <div class="header-left">
+                <div class="brand-logo" style="font-size:1rem;">🎮 <span>NAIRB</span></div>
+                <button class="btn-consoles-back" onclick="showConsoleSelector()">+ Consolas</button>
+                <button class="btn-consoles-back" onclick="lockAccess()">🔒 Bloquear</button>
             </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Warcraft III</h2>
-                    <p class="juego-genero">Estrategia en Tiempo Real • Fantasía</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/11VWP_skCQZ0x5jdGaL1lC4hpMSG7_oMI/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
 
-        <!-- =========================================================
-             JUEGO 5: CALL OF DUTY
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://store-images.s-microsoft.com/image/apps.30472.13966330883349940.9a0bbc3f-3231-4a17-ab16-55eb671f1755.d9aecc85-6637-4e56-a359-009944a02940" alt="Portada Call of Duty">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Call of Duty</h2>
-                    <p class="juego-genero">Shooter • Acción Bélica • Primera Persona</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/13VBzHIUeLx5rRiWBCHo6JR6mloHD952p/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+            <nav class="platform-tabs" id="platformTabs"></nav>
 
-        <!-- =========================================================
-             JUEGO 6: ARMY MEN
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS62MrtQbkJZKRHqpPDu1QbtT4deIcrQy4eJAuk9j0FTJ_7usoYlwWIF_eN&s=10" alt="Portada Army Men">
+            <div class="header-right">
+                <span id="clockDisplay">16:40</span>
             </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Army Men</h2>
-                    <p class="juego-genero">Acción • Táctica • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/wu9z03v5v6vfelp/ARMY_MEN_1998_RPK_SPA.rar/file" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        </header>
 
-        <!-- =========================================================
-             JUEGO 7: COUNTER-STRIKE
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/6/67/Counter-Strike_Box.jpg" alt="Portada Counter-Strike">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Counter-Strike</h2>
-                    <p class="juego-genero">Shooter Táctico • Multijugador • Acción</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/zgvyth5r0cx5d9g/COUNTER_STRK_COND_ZERO_RPK_SPA.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        <div class="hero-stage">
+            <div class="hero-info">
+                <div class="hero-platform-tag" id="heroPlatformTag">🖥️ PC GAMING • CLÁSICO</div>
+                <h1 class="hero-title" id="heroTitle">Left 4 Dead 2</h1>
+                <div class="hero-meta" id="heroGenre">Shooter • Zombis • Cooperativo</div>
+                <p class="hero-description" id="heroDesc">
+                    Sobrevive al apocalipsis zombi en campañas cooperativas llenas de acción frenética, armas cuerpo a cuerpo y hordas infectadas.
+                </p>
 
-        <!-- =========================================================
-             JUEGO 8: HALF-LIFE
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/f/fa/Half-Life_Cover_Art.jpg" alt="Portada Half-Life">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Half-Life</h2>
-                    <p class="juego-genero">Shooter • Ciencia Ficción • Aventura</p>
+                <div class="hero-actions">
+                    <a href="#" target="_blank" id="heroDownloadBtn" class="btn-primary-download">⬇ Descargar Juego</a>
+                    <button class="btn-secondary-glass" onclick="openDetailsModal()">Ver detalles</button>
+                    <button class="btn-secondary-glass" onclick="selectRandomGame()">🎲 Aleatorio</button>
                 </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download1586.mediafire.com/gzzdlqjghxwgFXwOjPM1RjrJgxgnwrymdtXiL2urfnlzoCKpTXcPTQNnehqtvknKPgOc8CqEU5PTmsTRWXyMpM36PsZt6J0CBsECjaoDy61hdqhKFpQhq97WvBH0Rnx53QI7ITYqdCCSdn5h-YV237Y1YNeeYcuGvnIUH_35NeeMhw/azv2b37l5ljc3tp/HALF-LFE_ISO_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
 
-        <!-- =========================================================
-             JUEGO 9: PRO EVOLUTION SOCCER 2008 (PES 08)
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/5/55/Pro_Evolution_Soccer_2008.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Portada Pro Evolution Soccer 08">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Pro Evolution Soccer 08</h2>
-                    <p class="juego-genero">Deportes • Fútbol • Simulación</p>
+                <div class="status-line">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Catálogo cargado • Títulos disponibles listos para descargar.</span>
                 </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/x7al50xu33bdvcn/PRO-EV-SCCR08_RPK_MULTI6.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
             </div>
-        </article>
 
-        <!-- =========================================================
-             JUEGO 10: MINECRAFT
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdNo7jF3hnC31NHTKCdKDWEFTHDPZz-ifaeJiyRlQpbm-FyKiDbSWGOI8&s=10" alt="Portada Minecraft">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Minecraft</h2>
-                    <p class="juego-genero">Sandbox • Construcción • Supervivencia</p>
+            <div class="hero-media-area">
+                <div class="media-cards-row">
+                    <div class="preview-box">
+                        <span class="preview-badge">Vista previa ▸</span>
+                        <img id="previewImg" src="" alt="Vista previa">
+                        <div class="preview-caption">
+                            <span id="previewLabel">Arte oficial • Edición PC</span>
+                            <span>HD</span>
+                        </div>
+                    </div>
+                    <div class="cover-box">
+                        <img id="coverImg" src="" alt="Carátula">
+                    </div>
                 </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="#" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
 
-        <!-- =========================================================
-             JUEGO 11: GEOMETRY DASH
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/M/MV5BNjIzN2YwYmMtYzU4Mi00M2U1LTgyM2ItMzM3MTI0MTVmY2M0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Portada Geometry Dash">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Geometry Dash</h2>
-                    <p class="juego-genero">Plataformas • Ritmo • Arcade</p>
+                <div class="quick-toolbar">
+                    <button class="tool-chip active" id="btnHorizontalView" onclick="setShelfView('horizontal')">Vista horizontal</button>
+                    <button class="tool-chip" id="btnGridView" onclick="setShelfView('grid')">Vista cuadrícula</button>
+                    <button class="tool-chip" onclick="filterByHost('ALL')">Todos los servidores</button>
+                    <button class="tool-chip" onclick="filterByHost('drive')">Google Drive</button>
+                    <button class="tool-chip" onclick="filterByHost('mediafire')">MediaFire</button>
                 </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/1_SGfYoj8jFs5LcINTtCZ65IctxXY0ixi/view?usp=sharing" target="_blank" class="btn-descargar">⬇ Descargar</a>
             </div>
-        </article>
+        </div>
 
-        <!-- =========================================================
-             JUEGO 12: TRANSFORMERS
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUHD_uTF7uMBU4z_DxqhNF7RIoD3JRUD-rWLJwRUD2ZljpmCAXxa5SkqG4&s=10" alt="Portada Transformers">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Transformers</h2>
-                    <p class="juego-genero">Acción • Ciencia Ficción • Robots</p>
+        <div class="shelf-section">
+            <div class="shelf-controls-bar">
+                <div class="shelf-title" id="shelfCounter">Vistazo exclusivo • Mostrando juegos</div>
+                <div class="search-filter-group">
+                    <select class="genre-select" id="genreFilter" onchange="applyFilters()">
+                        <option value="ALL">Todos los géneros</option>
+                        <option value="Shooter">Shooter / Acción</option>
+                        <option value="Estrategia">Estrategia</option>
+                        <option value="Carreras">Carreras / Deportes</option>
+                        <option value="Aventura">Aventura / Mundo Abierto</option>
+                        <option value="Terror">Terror / Arcade</option>
+                    </select>
+                    <input type="text" class="search-input" id="searchInput" placeholder="🔍 Buscar en biblioteca..." oninput="applyFilters()">
                 </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/2g6e3mry4dlgblv/TRANSF2_VENG_CAlDOS_RPK_SPA.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
             </div>
-        </article>
 
-        <!-- =========================================================
-             JUEGO 13: PLANTAS VS ZOMBIES
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEbRWcMZlV1i6vlqanYG1Hs4U4XSf9rE0Kabap1adM7Q&s=10g" alt="Portada Plantas vs Zombies">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Plantas vs Zombies</h2>
-                    <p class="juego-genero">Tower Defense • Estrategia • Casual</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/1PuCeFirBK7qzTtSYJOZTrr5Pyk-ra_8W/view?usp=sharing" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+            <div class="games-shelf" id="gamesShelf"></div>
+        </div>
 
-        <!-- =========================================================
-             JUEGO 14: PLANTAS VS ZOMBIES 2
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://img.utdstc.com/icon/889/533/8895331dfa5d196b0447dae5849a66c663080e5931a36e3909586fae09d5d238:600" alt="Portada Plantas vs Zombies 2">
+        <footer class="bottom-hints">
+            <div class="hints-keys">
+                <span><span class="key-cap">←</span><span class="key-cap">→</span> Navegar juegos</span>
+                <span><span class="key-cap">Enter</span> Descargar seleccionado</span>
+                <span><span class="key-cap">Esc</span> Cambiar consola</span>
             </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Plantas vs Zombies 2</h2>
-                    <p class="juego-genero">Tower Defense • Estrategia • Aventura</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/13n6ZsKUB6UwoOzn5ZJ_hAeUHggyiZya2/view?usp=sharing" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+            <div>© 2025 Nairb Games - Catálogo Retro PC</div>
+        </footer>
+    </section>
 
-        <!-- =========================================================
-             JUEGO 15: THE HOUSE OF THE DEAD
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/M/MV5BMmFjYzc4OGYtMzMyOC00MDEwLWFjYzEtMTk1ZDliMWRkYTdiXkEyXkFqcGc@._V1_.jpg" alt="Portada The House of the Dead">
-            </div>
-            <div class="juego-info">
+    <!-- MODAL DE DETALLES -->
+    <div class="modal-backdrop" id="detailsModal" onclick="closeDetailsModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <img id="modalCover" src="" alt="Portada">
+            <div class="modal-body">
+                <button class="modal-close" onclick="closeDetailsModal()">✕</button>
                 <div>
-                    <h2>The House of the Dead</h2>
-                    <p class="juego-genero">Arcade • Shooter • Terror</p>
+                    <span style="font-size:0.75rem; color:#38bdf8; font-weight:600;" id="modalPlatform">PC GAMING</span>
+                    <h2 style="margin:6px 0;" id="modalTitle">Título</h2>
+                    <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:12px;" id="modalGenre">Género</p>
+                    <p style="font-size:0.9rem; line-height:1.5; color:#e2e8f0;" id="modalDesc">Descripción</p>
                 </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/8dpuqtn7equboo0/THE_HOS_DED1_RPK_FX_SPA.rar/file" target="_blank" class="btn-descargar">⬇ Descargar</a>
+                <div>
+                    <p style="font-size:0.78rem; color:#94a3b8; margin-bottom:10px;" id="modalHost">Servidor: Google Drive / MediaFire</p>
+                    <a href="#" target="_blank" id="modalDownloadLink" class="btn-primary-download" style="width:100%; justify-content:center;">⬇ Iniciar Descarga</a>
+                </div>
             </div>
-        </article>
+        </div>
+    </div>
 
-        <!-- =========================================================
-             JUEGO 16: GTA VICE CITY
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/c/ce/Vice-city-cover.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>GTA Vice City</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/1MCQ0TSDsX5IPMx3dyAAfFIPrwg1Uh7MS/view?ts=6af8d7f4" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+    <script>
+        /* =========================================================
+           CLAVES DE ACCESO AUTORIZADAS
+           ========================================================= */
+        const ACCESS_KEYS = new Set([
+            'NAIRB-2025-SSL1',
+            'NAIRB-2025-MLA2',
+            'NAIRB-2025-BHS3',
+            'NAIRB-2025-HNS4',
+            'NAIRB-2025-BAS5',
+            'NAIRB-2025-RBC6',
+            'NAIRB-2025-AAC7',
+            'NAIRB-2025-JFL8',
+            'NAIRB-2025-BMA9',
+            'NAIRB-2025-RRC1',
+            'JESSY-2025-JHON',
+            'MYLFD-2025-LI20',
+            'NASTR-1925-HNS1',
+            'IRBHG-2257-BAS2',
+            'CSAAS-2488-RBC3',
+            'NAIRB-2143-AAC4',
+            'NAIRB-1569-JFL5',
+            'AIBNV-4863-BMA6',
+            'NAIRB-1025-RRC7',
+            'MELOD-5025-LIP8',
+            'JQWEZ-5525-JON9',
+            'KTRLM-8419-VPA2',
+            'BZNXQ-3074-MND8',
+            'HPLWF-9261-RKT5',
+            'GYCVD-4810-LBS3',
+            'TMJRS-6738-CZN7',
+            'WNBKP-1592-QDF4',
+            'DFGHY-7305-XWR9',
+            'LPVMC-2946-JHT1',
+            'SRXQT-5183-YGK6',
+            'CVBZN-8620-PML2',
+            'QWMNR-4057-TBR8',
+            'ZKLJP-6194-NVD5',
+            'RTHYX-3829-FQS1',
+            'MNPBC-9472-ZKW7',
+            'JDFGL-1763-VHC4',
+            'XCVBT-5028-LMR9',
+            'PQRST-8391-BGN3',
+            'YUIOP-2614-KJD6',
+            'ASDFG-7940-MHL2',
+            'ZXCVB-4186-PRT8'
+        ]);
 
- <!-- =========================================================
-             JUEGO 16:ANGRY BIRD
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7SPQPJqz6fOWagtt8Ief4Wb9h0Okgmk0qDGhHUWJfOJedweeH581WeaVP&s=10" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Angry Bird</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/1DsvwkTnVx6LTSiOHJ-AsfftIpDOwG6tN/view?usp=sharing" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        const AUTH_STORAGE_KEY = 'nairb_games_auth_key';
 
+        function isAuthenticated() {
+            const savedKey = localStorage.getItem(AUTH_STORAGE_KEY);
+            return Boolean(savedKey && ACCESS_KEYS.has(savedKey));
+        }
 
- <!-- =========================================================
-             JUEGO 16:minecraft
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://store-images.s-microsoft.com/image/apps.808.14492077886571533.be42f4bd-887b-4430-8ed0-622341b4d2b0.c8274c53-105e-478b-9f4b-41b8088210a3?q=90&w=512&h=768&mode=crop&format=jpg&background=%23FFFFFF" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Minecraft</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/1kXCo7SIdeubwlyf8VW9upPi_YLk8EH9F/view?usp=sharing" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
- <!-- =========================================================
-             JUEGO 16:Halo
-             ========================================================= -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ60NSEqt9lXl4Z_IHR2m3XEeTjsXbCK5O-PeD6JyxXDpFt_Z80KkikpDA&s=10" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Halo</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download2273.mediafire.com/6aiu598ri61gDfk5xCX5ofc-a-6Dco80Csu-rtx451ZNZU4I8ssAl8qyXItD6cYTn2I4tmBra4hBcqo66znsBpgknMhOjCrUWkLbXhfmCVg4U8qtZI1VLF6qaWDrUar2ldbrkCYm4o4XADDhOQjWlpEVwR7v8jcKexG5PwHu_jLYdLA/4hrcfrpj29kun4f/HALO1_RPK_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function handleAccessSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('accessKeyInput');
+            const errorEl = document.getElementById('accessError');
+            const normalizedKey = input.value.trim().toUpperCase();
 
- <!-- =========================================================
-             JUEGO 16:simpson========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS76LX8vmV51lMpXOZp2Z0oGXu1nbeOZqzh5E6f5InXRA&s=10" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Los Simpson: Golpear y correr</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/1yR2UDzaeG83QKnU3ZgyFhfRgOeL-QOcn/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
- <!-- =========================================================
-             JUEGO 16:Spider-Man 3========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/I/71x36h-HexL.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Spider-Man 3</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/5ykx0uqr0odx9jg/SPIDRM3_RPK_SPA.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+            if (ACCESS_KEYS.has(normalizedKey)) {
+                localStorage.setItem(AUTH_STORAGE_KEY, normalizedKey);
+                errorEl.textContent = '';
+                input.value = '';
+                unlockAccess();
+            } else {
+                errorEl.textContent = 'Clave inválida. Verifica tu código e inténtalo de nuevo.';
+                input.focus();
+                input.select();
+            }
+        }
 
- <!-- =========================================================
-             JUEGO 16:Need for Speed: Most Wanted========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/M/MV5BYzZlMjBjYjItMzUzOC00YTJlLThiNWQtNjViZjc1MTA2ZGE1XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Need for Speed: Most Wanted</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://drive.google.com/file/d/1TBuZTe7CAu-n2iF1k7fBXMuUT8xURfIs/view" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function unlockAccess() {
+            document.getElementById('access-gate-screen').classList.add('hidden');
+        }
 
- <!-- =========================================================
-             JUEGO 16:Need for Speed: Hot Pursuit========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/M/MV5BMjQxM2Y2M2ItMzJmOC00YjVlLTgwNTItMzU1ODk4MjU2MTQ1XkEyXkFqcGc@._V1_.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Need for Speed: Hot Pursuit</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download1581.mediafire.com/jm1q8odvabpgYMcxfhpoJEsMHGZhouUEugtoeINIlTP8n-m_SkRjLsXjHo-4ScG3Da7AEUo2W84iK9Q5luExNydgG6e8F10q4DD0Sp3kcHf9fJ9O379P15WMjO_GDAgZoAzIF1d72k_PKo08EsPJUda3zKrnthpbvEVuK0bHiVPdCFw/bvvn3i61au5k8bf/NFS3_RPK_SPA_ENG.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function lockAccess() {
+            localStorage.removeItem(AUTH_STORAGE_KEY);
+            document.getElementById('accessError').textContent = '';
+            document.getElementById('accessKeyInput').value = '';
+            document.getElementById('access-gate-screen').classList.remove('hidden');
+            setTimeout(() => document.getElementById('accessKeyInput').focus(), 50);
+        }
 
+        /* =========================================================
+           DATOS DE CONSOLAS / PLATAFORMAS (CARRUSEL INICIAL)
+           ========================================================= */
+        const CONSOLES = [
+            {
+                id: 'PC',
+                name: 'PC GAMING',
+                sub: 'Catálogo Principal',
+                badge: 'Disponible',
+                bg: 'https://upload.wikimedia.org/wikipedia/en/b/ba/Left4Dead2.jpg'
+            },
+            {
+                id: 'ALL',
+                name: 'BIBLIOTECA',
+                sub: 'Todos los títulos',
+                badge: 'Completo',
+                bg: 'https://upload.wikimedia.org/wikipedia/en/c/ce/Vice-city-cover.jpg'
+            },
+            {
+                id: 'SHOOTER',
+                name: 'FPS & ACCIÓN',
+                sub: 'Clásicos de disparos',
+                badge: 'Colección',
+                bg: 'https://upload.wikimedia.org/wikipedia/en/6/67/Counter-Strike_Box.jpg'
+            },
+            {
+                id: 'ESTRATEGIA',
+                name: 'ESTRATEGIA RTS',
+                sub: 'Construcción y táctica',
+                badge: 'Colección',
+                bg: 'https://upload.wikimedia.org/wikipedia/en/6/66/WarcraftIII.jpg'
+            },
+            {
+                id: 'CARRERAS',
+                name: 'ARCADE & RACING',
+                sub: 'Velocidad y deportes',
+                badge: 'Colección',
+                bg: 'https://m.media-amazon.com/images/M/MV5BYzZlMjBjYjItMzUzOC00YTJlLThiNWQtNjViZjc1MTA2ZGE1XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg'
+            },
+            {
+                id: 'TERROR',
+                name: 'TERROR & RETRO',
+                sub: 'Arcade y supervivencia',
+                badge: 'Colección',
+                bg: 'https://m.media-amazon.com/images/I/81PieoQrBhL.jpg'
+            }
+        ];
 
- <!-- =========================================================
-             JUEGO 16:Serious Sam: The Second Encounter========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/I/911Ccxe+K0L.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Serious Sam: The Second Encounter</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download853.mediafire.com/e3fc3acsdqggJqXMZJ3ZqgW5OkTnpiA33Rx-pNvIwbJEaEr20ucpOpb5WnVRJCZ2rb2pNWqxedToaQW0ceK3_0laS2m0PQ_N21pcjG7StS89rSaiviiJ2_fVXK3r64pMFOntqRDZIJBY6bBAyElt7RRMeN8FUqG81wB55E4bsVkJ2t4/sws5m5j3s1725wt/SERIOUS_SM_2nd_ENC_RPK_MULT5.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        /* =========================================================
+           TU LISTA COMPLETA DE JUEGOS Y ENLACES CONSERVADOS
+           ========================================================= */
+        const GAMES = [
+            {
+                title: "Left 4 Dead 2",
+                genre: "Shooter • Zombis • Cooperativo",
+                category: "Shooter",
+                img: "https://upload.wikimedia.org/wikipedia/en/b/ba/Left4Dead2.jpg",
+                url: "https://drive.google.com/file/d/19gHH1-zB59muyjOwkTYsIlgs0TCZahwU/view",
+                desc: "Secuela del aclamado shooter cooperativo de Valve. Ábrete paso a través de cinco campañas contra hordas de infectados."
+            },
+            {
+                title: "Un Vecino Infernal",
+                genre: "Estrategia • Humor • Sigilo",
+                category: "Estrategia",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6bh1kGI3MoqSgFB3AQk_rhMFQtj1rTCg2z0k3kM2oRKS8EV6Bt8rwFDk&s=10",
+                url: "https://drive.google.com/file/d/101bhAKM0xnQnD6fIhZIZRspoT2kZ7kpP/view",
+                desc: "Cuela cámaras ocultas y prepara bromas pesadas en la casa de tu gruñón vecino sin que te descubra."
+            },
+            {
+                title: "Un Vecino Infernal 2",
+                genre: "Estrategia • Humor • Aventura",
+                category: "Estrategia",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr0or4XCTN5G4NsvHFVJ2AbJy2oQT5zOo6EYIbmvjuXA&s=10",
+                url: "https://drive.google.com/file/d/101bhAKM0xnQnD6fIhZIZRspoT2kZ7kpP/view",
+                desc: "Continúa el programa de televisión llevando el caos y las trampas a destinos turísticos alrededor del mundo."
+            },
+            {
+                title: "Warcraft III",
+                genre: "Estrategia en Tiempo Real • Fantasía",
+                category: "Estrategia",
+                img: "https://upload.wikimedia.org/wikipedia/en/6/66/WarcraftIII.jpg",
+                url: "https://drive.google.com/file/d/11VWP_skCQZ0x5jdGaL1lC4hpMSG7_oMI/view",
+                desc: "Clásico legendario de estrategia en tiempo real ambientado en Azeroth con cuatro facciones jugables y héroes."
+            },
+            {
+                title: "Call of Duty",
+                genre: "Shooter • Acción Bélica • Primera Persona",
+                category: "Shooter",
+                img: "https://store-images.s-microsoft.com/image/apps.30472.13966330883349940.9a0bbc3f-3231-4a17-ab16-55eb671f1755.d9aecc85-6637-4e56-a359-009944a02940",
+                url: "https://drive.google.com/file/d/13VBzHIUeLx5rRiWBCHo6JR6mloHD952p/view",
+                desc: "Revive las batallas más intensas de la Segunda Guerra Mundial desde la perspectiva de soldados aliados."
+            },
+            {
+                title: "Army Men",
+                genre: "Acción • Táctica • Clásico",
+                category: "Estrategia",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS62MrtQbkJZKRHqpPDu1QbtT4deIcrQy4eJAuk9j0FTJ_7usoYlwWIF_eN&s=10",
+                url: "https://www.mediafire.com/file/wu9z03v5v6vfelp/ARMY_MEN_1998_RPK_SPA.rar/file",
+                desc: "Dirige al escuadrón verde de soldaditos de plástico en combates tácticos contra el ejército Tan."
+            },
+            {
+                title: "Counter-Strike",
+                genre: "Shooter Táctico • Multijugador • Acción",
+                category: "Shooter",
+                img: "https://upload.wikimedia.org/wikipedia/en/6/67/Counter-Strike_Box.jpg",
+                url: "https://www.mediafire.com/file/zgvyth5r0cx5d9g/COUNTER_STRK_COND_ZERO_RPK_SPA.rar/file?action=check",
+                desc: "El rey de los shooters tácticos por equipos. Antiterroristas contra terroristas en mapas icónicos."
+            },
+            {
+                title: "Half-Life",
+                genre: "Shooter • Ciencia Ficción • Aventura",
+                category: "Shooter",
+                img: "https://upload.wikimedia.org/wikipedia/en/f/fa/Half-Life_Cover_Art.jpg",
+                url: "https://download1586.mediafire.com/gzzdlqjghxwgFXwOjPM1RjrJgxgnwrymdtXiL2urfnlzoCKpTXcPTQNnehqtvknKPgOc8CqEU5PTmsTRWXyMpM36PsZt6J0CBsECjaoDy61hdqhKFpQhq97WvBH0Rnx53QI7ITYqdCCSdn5h-YV237Y1YNeeYcuGvnIUH_35NeeMhw/azv2b37l5ljc3tp/HALF-LFE_ISO_SPA.rar",
+                desc: "Acompaña a Gordon Freeman tras un experimento fallido en los laboratorios subterráneos de Black Mesa."
+            },
+            {
+                title: "Pro Evolution Soccer 08",
+                genre: "Deportes • Fútbol • Simulación",
+                category: "Carreras",
+                img: "https://upload.wikimedia.org/wikipedia/en/5/55/Pro_Evolution_Soccer_2008.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+                url: "https://www.mediafire.com/file/x7al50xu33bdvcn/PRO-EV-SCCR08_RPK_MULTI6.rar/file?action=check",
+                desc: "Uno de los títulos de fútbol más queridos de PC con jugabilidad ágil, ligas clásicas y torneos internacionales."
+            },
+            {
+                title: "Geometry Dash",
+                genre: "Plataformas • Ritmo • Arcade",
+                category: "Terror",
+                img: "https://m.media-amazon.com/images/M/MV5BNjIzN2YwYmMtYzU4Mi00M2U1LTgyM2ItMzM3MTI0MTVmY2M0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                url: "https://drive.google.com/file/d/1_SGfYoj8jFs5LcINTtCZ65IctxXY0ixi/view?usp=sharing",
+                desc: "Salta, vuela y esquiva obstáculos al ritmo de la música electrónica en niveles llenos de adrenalina."
+            },
+            {
+                title: "Transformers: La Venganza de los Caídos",
+                genre: "Acción • Ciencia Ficción • Robots",
+                category: "Shooter",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUHD_uTF7uMBU4z_DxqhNF7RIoD3JRUD-rWLJwRUD2ZljpmCAXxa5SkqG4&s=10",
+                url: "https://www.mediafire.com/file/2g6e3mry4dlgblv/TRANSF2_VENG_CAlDOS_RPK_SPA.rar/file?action=check",
+                desc: "Elige entre Autobots y Decepticons en batallas explosivas con transformación instantánea."
+            },
+            {
+                title: "Plantas vs Zombies",
+                genre: "Tower Defense • Estrategia • Casual",
+                category: "Estrategia",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEbRWcMZlV1i6vlqanYG1Hs4U4XSf9rE0Kabap1adM7Q&s=10",
+                url: "https://drive.google.com/file/d/1PuCeFirBK7qzTtSYJOZTrr5Pyk-ra_8W/view?usp=sharing",
+                desc: "Defiende tu jardín utilizando decenas de plantas con habilidades únicas contra oleadas de zombis."
+            },
+            {
+                title: "Plantas vs Zombies 2",
+                genre: "Tower Defense • Estrategia • Aventura",
+                category: "Estrategia",
+                img: "https://img.utdstc.com/icon/889/533/8895331dfa5d196b0447dae5849a66c663080e5931a36e3909586fae09d5d238:600",
+                url: "https://drive.google.com/file/d/13n6ZsKUB6UwoOzn5ZJ_hAeUHggyiZya2/view?usp=sharing",
+                desc: "Viaja a través del tiempo desde el Antiguo Egipto hasta el futuro lejano enfrentando nuevos zombis."
+            },
+            {
+                title: "The House of the Dead",
+                genre: "Arcade • Shooter • Terror",
+                category: "Terror",
+                img: "https://m.media-amazon.com/images/M/MV5BMmFjYzc4OGYtMzMyOC00MDEwLWFjYzEtMTk1ZDliMWRkYTdiXkEyXkFqcGc@._V1_.jpg",
+                url: "https://www.mediafire.com/file/8dpuqtn7equboo0/THE_HOS_DED1_RPK_FX_SPA.rar/file",
+                desc: "Clásico arcade de disparos sobre raíles en la mansión del Dr. Curien infestada de criaturas."
+            },
+            {
+                title: "GTA Vice City",
+                genre: "Acción • Mundo Abierto • Clásico",
+                category: "Aventura",
+                img: "https://upload.wikimedia.org/wikipedia/en/c/ce/Vice-city-cover.jpg",
+                url: "https://drive.google.com/file/d/1MCQ0TSDsX5IPMx3dyAAfFIPrwg1Uh7MS/view?ts=6af8d7f4",
+                desc: "Regresa a los años 80 en Vice City con Tommy Vercetti en una historia llena de neón, música y acción."
+            },
+            {
+                title: "Angry Birds",
+                genre: "Arcade • Física • Casual",
+                category: "Terror",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7SPQPJqz6fOWagtt8Ief4Wb9h0Okgmk0qDGhHUWJfOJedweeH581WeaVP&s=10",
+                url: "https://drive.google.com/file/d/1DsvwkTnVx6LTSiOHJ-AsfftIpDOwG6tN/view?usp=sharing",
+                desc: "Lanza aves con habilidades especiales para derribar las fortalezas de los cerdos verdes."
+            },
+            {
+                title: "Minecraft",
+                genre: "Sandbox • Construcción • Supervivencia",
+                category: "Aventura",
+                img: "https://store-images.s-microsoft.com/image/apps.808.14492077886571533.be42f4bd-887b-4430-8ed0-622341b4d2b0.c8274c53-105e-478b-9f4b-41b8088210a3?q=90&w=512&h=768&mode=crop&format=jpg&background=%23FFFFFF",
+                url: "https://drive.google.com/file/d/1kXCo7SIdeubwlyf8VW9upPi_YLk8EH9F/view?usp=sharing",
+                desc: "Explora mundos infinitos, recolecta recursos y construye todo lo que puedas imaginar bloque a bloque."
+            },
+            {
+                title: "Halo: Combat Evolved",
+                genre: "Shooter • Ciencia Ficción • Clásico",
+                category: "Shooter",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ60NSEqt9lXl4Z_IHR2m3XEeTjsXbCK5O-PeD6JyxXDpFt_Z80KkikpDA&s=10",
+                url: "https://download2273.mediafire.com/6aiu598ri61gDfk5xCX5ofc-a-6Dco80Csu-rtx451ZNZU4I8ssAl8qyXItD6cYTn2I4tmBra4hBcqo66znsBpgknMhOjCrUWkLbXhfmCVg4U8qtZI1VLF6qaWDrUar2ldbrkCYm4o4XADDhOQjWlpEVwR7v8jcKexG5PwHu_jLYdLA/4hrcfrpj29kun4f/HALO1_RPK_SPA.rar",
+                desc: "Encarna al Jefe Maestro en la primera gran aventura espacial contra la alianza alienígena del Covenant."
+            },
+            {
+                title: "Los Simpson: Hit & Run",
+                genre: "Acción • Mundo Abierto • Humor",
+                category: "Aventura",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS76LX8vmV51lMpXOZp2Z0oGXu1nbeOZqzh5E6f5InXRA&s=10",
+                url: "https://drive.google.com/file/d/1yR2UDzaeG83QKnU3ZgyFhfRgOeL-QOcn/view",
+                desc: "Conduce y explora Springfield libremente con Homer, Bart, Lisa, Marge y Apu en misiones divertidísimas."
+            },
+            {
+                title: "Spider-Man 3",
+                genre: "Acción • Superhéroes • Mundo Abierto",
+                category: "Aventura",
+                img: "https://m.media-amazon.com/images/I/71x36h-HexL.jpg",
+                url: "https://www.mediafire.com/file/5ykx0uqr0odx9jg/SPIDRM3_RPK_SPA.rar/file?action=check",
+                desc: "Balancéate por Nueva York y domina el traje negro simbiótico enfrentando a villanos clásicos."
+            },
+            {
+                title: "Need for Speed: Most Wanted",
+                genre: "Carreras • Persecuciones • Tuning",
+                category: "Carreras",
+                img: "https://m.media-amazon.com/images/M/MV5BYzZlMjBjYjItMzUzOC00YTJlLThiNWQtNjViZjc1MTA2ZGE1XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg",
+                url: "https://drive.google.com/file/d/1TBuZTe7CAu-n2iF1k7fBXMuUT8xURfIs/view",
+                desc: "Escala posiciones en la Blacklist, personaliza autos deportivos y escapa de intensas persecuciones policiales."
+            },
+            {
+                title: "Need for Speed III: Hot Pursuit",
+                genre: "Carreras • Arcade • Clásico",
+                category: "Carreras",
+                img: "https://m.media-amazon.com/images/M/MV5BMjQxM2Y2M2ItMzJmOC00YjVlLTgwNTItMzU1ODk4MjU2MTQ1XkEyXkFqcGc@._V1_.jpg",
+                url: "https://download1581.mediafire.com/jm1q8odvabpgYMcxfhpoJEsMHGZhouUEugtoeINIlTP8n-m_SkRjLsXjHo-4ScG3Da7AEUo2W84iK9Q5luExNydgG6e8F10q4DD0Sp3kcHf9fJ9O379P15WMjO_GDAgZoAzIF1d72k_PKo08EsPJUda3zKrnthpbvEVuK0bHiVPdCFw/bvvn3i61au5k8bf/NFS3_RPK_SPA_ENG.rar",
+                desc: "Velocidad pura con superdeportivos exóticos y el icónico modo persecución policial."
+            },
+            {
+                title: "Serious Sam: The Second Encounter",
+                genre: "Shooter • Acción Frenética • Arcade",
+                category: "Shooter",
+                img: "https://m.media-amazon.com/images/I/911Ccxe+K0L.jpg",
+                url: "https://download853.mediafire.com/e3fc3acsdqggJqXMZJ3ZqgW5OkTnpiA33Rx-pNvIwbJEaEr20ucpOpb5WnVRJCZ2rb2pNWqxedToaQW0ceK3_0laS2m0PQ_N21pcjG7StS89rSaiviiJ2_fVXK3r64pMFOntqRDZIJBY6bBAyElt7RRMeN8FUqG81wB55E4bsVkJ2t4/sws5m5j3s1725wt/SERIOUS_SM_2nd_ENC_RPK_MULT5.rar",
+                desc: "Enfrenta ejércitos gigantescos de criaturas con un arsenal descomunal y acción sin descanso."
+            },
+            {
+                title: "Shellshock 2: Blood Trails",
+                genre: "Shooter • Acción Bélica • Terror",
+                category: "Shooter",
+                img: "https://upload.wikimedia.org/wikipedia/en/0/0f/Shellshock_2.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+                url: "https://www.mediafire.com/file/mn8wbznpk73u0j2/SHELLSHK2_ISO_MULTI5.rar/file?action=check",
+                desc: "Adéntrate en una misión de supervivencia en las selvas de Camboya con atmósfera oscura."
+            },
+            {
+                title: "Moonstone: A Hard Days Knight",
+                genre: "Acción • Fantasía Medieval • Retro",
+                category: "Aventura",
+                img: "https://upload.wikimedia.org/wikipedia/en/5/5d/Moonstone_cover.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+                url: "https://download1526.mediafire.com/naxy2f2rwnlgRDbadu0duQ5_skNGCzKuNXWecrIn95rvRLqAQyccV8nX2zXLw4b4Olbkh-zZ4tumEax_Fyirkpz_PVXzvj6kkzZtidV-4oF-ftBp83InANIqcGjtupLzXoINHBREounOQq8AK9awxDWjwiOpx0aCSPuA-3vTValkjgQ/k4wsca3444q9udi/MOONSTONE_RPK_ENG.rar",
+                desc: "Joya retro de rol y combates medievales en busca de la piedra lunar sagrada."
+            },
+            {
+                title: "Age of Empires III",
+                genre: "Estrategia en Tiempo Real • Historia",
+                category: "Estrategia",
+                img: "https://upload.wikimedia.org/wikipedia/en/9/9b/Aoeiii-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+                url: "https://download1529.mediafire.com/3lm3upij2zagq5CHAfSHAIAp-0VkOiC57Old8eMR66U_7i529pNZ-vIkHjeCF7IkHaVa5HmEDxe3fTCB1ZFI5efY5VE6nMIES0gtOvBlQuESKvaKgfzIJaj8SqoW4NzfdkvxzsTob19YS92mBaK_XXO3TfwbjtBalcAdGctvRDpVzQ/ls1wdlg149q3b2a/AOE3_EXP1_TWC_ISO_SPA.rar",
+                desc: "Dirige potencias europeas y civilizaciones americanas en campañas históricas y batallas navales."
+            },
+            {
+                title: "A Vampyre Story",
+                genre: "Aventura Gráfica • Humor Gótico",
+                category: "Aventura",
+                img: "https://m.media-amazon.com/images/M/MV5BMzdhM2RhNDYtZTAyNC00MThjLWFhYWQtZWI0YWRkYTY2MTIyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                url: "https://www.mediafire.com/file/vbpk29j6mkf72uo/A_VAMPlR3_STORY_RPK_SPA.rar/file?action=check",
+                desc: "Aventura gráfica clásica creada por veteranos de LucasArts protagonizada por la cantante Mona De Lafitte."
+            },
+            {
+                title: "Los Autos Locos / Wacky Races",
+                genre: "Carreras • Arcade • Dibujos Animados",
+                category: "Carreras",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrLMRz8VQtdHYnQ33wG_zOnP-GU_QeZgGuvHwSTd6lWS1PV9LVFmvkS4v8&s=10",
+                url: "https://download1500.mediafire.com/zuhjxu58cmrgmJpkF5LDeOcsrBFmef4jzLTw6PDrgWrq7ro_xdmczhi3hgI2-MbJuRJgVgMZL58cSlMuO9Q3nQcP4JwUDwtmFEGs4q1MQoeBXHlbyuzK7YAajMyd2PENHtQceraqtiwWKH-YNkT5nK77F0x1-PYucA7yEaTAJ-k/8a1rmw8crwlhr8n/LOS_AUTS_L0C0S_RPK_SPA.rar",
+                desc: "Compite con Pierre Nodoyuna, Patán, Penélope Glamour y toda la pandilla en circuitos llenos de trampas."
+            },
+            {
+                title: "Driv3r",
+                genre: "Acción • Conducción • Mundo Abierto",
+                category: "Aventura",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1CxdaXH1eW8DgnEBTpV2w9nirDdF3jwIOkX49dwngF851wzLodTeApLo&s=10",
+                url: "https://www.mediafire.com/file/k9hktidna4cqwl9/DRV3R3_ISO_MULTI.rar/file?action=check",
+                desc: "Infíltrate en bandas criminales de Miami, Niza y Estambul con persecuciones cinematográficas."
+            },
+            {
+                title: "Primitive Wars",
+                genre: "Estrategia en Tiempo Real • Prehistoria",
+                category: "Estrategia",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5jSKNSPaP0X_OpzsPMo9Fz4EWZDP8jxDE_xTjqCGI2CyCmUoAinThWiU&s=10",
+                url: "https://download938.mediafire.com/q62he1gl1odgvYn25-krbmxHUCjeffhrwNrBOV3da1Jss1MkQwfGwoa4-nqL0oWk-F2dwbCZScwTKWPbYg9Y0kSah9IlcG658tNnrLQbyZD8NgDcvNNPa6C5evSVYVwULAKYbEypoZDYXTuALTH6pCrwPXSDgfbdNx-JqR1K393f/pkkpnvqi5sull3z/PRIMITlVE_WARS_RPK_SPA.rar",
+                desc: "Comanda tribus primitivas, dinosaurios y criaturas fantásticas en batallas estratégicas."
+            },
+            {
+                title: "SWAT 4",
+                genre: "Shooter Táctico • Policía • Simulación",
+                category: "Shooter",
+                img: "https://m.media-amazon.com/images/M/MV5BNTE2ZjY0M2MtNmQxOC00ODVjLWE5NjEtODNjM2FkMGE0NTEzXkEyXkFqcGc@._V1_.jpg",
+                url: "https://download1587.mediafire.com/oiqk84el9fxgBQJl1AfoeBoDfW0tckNNrK8ODICsPQ3Lbgx0BqfY5co-L8nnxZ5WKdsvhTkmjqTuZDBEq1ap8yPY8WUupghbTaZWCmeT-IYbuPS78IeJBm_7zgWd-pWvRej-beXPOxctNRPlSmdjt5QgyGnbC84DinLO0iGyt-M/mx0ip7am9vgkim1/SWAT4_CD1_SPA.rar",
+                desc: "Lidera un equipo táctico SWAT en operativos de rescate de rehenes donde cada decisión cuenta."
+            },
+            {
+                title: "Rogue Trooper",
+                genre: "Shooter • Tercera Persona • Ciencia Ficción",
+                category: "Shooter",
+                img: "https://resizing.flixster.com/0aMlNQaXaHlGzQoVbFfxZDDceG0=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2VhNDI1YjNiLTM0NDMtNGMwYS05YjJkLWRkOTM0YmMwNGY3OC5qcGc=",
+                url: "https://www.mediafire.com/file/s8f09wmdzpx4kdo/ROGUE_TR0PR_RPK_SPA.rar/file?action=check",
+                desc: "Acción táctica en el planeta Nu-Earth acompañado por las personalidades de tus compañeros en tu equipo."
+            },
+            {
+                title: "Sega Rally 2",
+                genre: "Carreras • Rally • Arcade",
+                category: "Carreras",
+                img: "https://m.media-amazon.com/images/M/MV5BMjJmZWI3NzYtN2FjZC00ZDc2LWJiYTAtNmI4MzJiMzQ5MDViXkEyXkFqcGc@._V1_.jpg",
+                url: "https://download843.mediafire.com/hsr0fi7bqiugHy4SUKucjYyFJiSyYWFLdiTniupSm6nroV0xGjSI8wBu_98RmTm2eeTO5GC8I6vLR6u2gnpAETX19DmMDyNYXJ-aJuwbPQDC0mmIlru-yT7PPUnJCTjml8JV2pmrfYfse_kRN4K_xPX1DVxRZBrM-v3rFJWO90ESKA/6rhgj94jfp5f6tv/SEGA_RLLY2_FX_RPK_SPA.rar",
+                desc: "Derrapa en tierra, barro y nieve con la conversión perfecta del clásico arcade de SEGA."
+            },
+            {
+                title: "Sega Rally Championship",
+                genre: "Carreras • Rally • Retro",
+                category: "Carreras",
+                img: "https://m.media-amazon.com/images/M/MV5BYjgyMzZjYmItNGU2Mi00ODdhLWJiODgtNjg1MDdjMmQ1NjRjXkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg",
+                url: "https://download1523.mediafire.com/h4pg6n99u2fg7LyQJfq3J86g1RGbTlN3-WpeqSgS5Pap7p-yQG9lULQuX0RcZDcxER6iQFs1W4r-veDh_sPjC1-VYDZKiEobuYscVAx3J86PM6qgDSykiic0ZhgrfXcVEPhCbe2dOgOwDhPnId2J85p2KV7d1xcLO6ZI68NFWWyfNg/1r7m0gxpmopv54v/SEGA_RLLY_CHAMP1_RPK_ENG.rar",
+                desc: "El pionero de los juegos de rally arcade con control preciso y circuitos inolvidables."
+            },
+            {
+                title: "Crysis",
+                genre: "Shooter • Ciencia Ficción • Mundo Abierto",
+                category: "Shooter",
+                img: "https://store-images.s-microsoft.com/image/apps.45694.13516890788050356.096e7420-fef8-4a4c-8826-07af663e8108.8b630e6a-9fcb-47e5-9509-e88f3632dbd7",
+                url: "https://www.mediafire.com/file/6r979vqu2o5o9kt/CRYSlS_RPK_ENG_SPA.rar/file?action=check",
+                desc: "Usa los poderes del Nanotraje (fuerza, velocidad, blindaje e invisibilidad) en una isla tropical."
+            },
+            {
+                title: "Titan Quest",
+                genre: "Rol de Acción • Mitología • Aventura",
+                category: "Aventura",
+                img: "https://upload.wikimedia.org/wikipedia/en/1/1c/Titan_Quest.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+                url: "https://www.mediafire.com/file/kp5a2lr816xbbfl/TITAN_QST_RPK_MULT4.rar/file?action=check",
+                desc: "Viaja por la antigua Grecia, Egipto y Asia enfrentando monstruos mitológicos en este ARPG clásico."
+            },
+            {
+                title: "Dead Space",
+                genre: "Terror • Ciencia Ficción • Supervivencia",
+                category: "Terror",
+                img: "https://m.media-amazon.com/images/I/81PieoQrBhL.jpg",
+                url: "https://www.mediafire.com/file/6sonrlizx5kuft2/DEAD_SPC_ISO_ENG_SPA.rar/file?action=check",
+                desc: "Sobrevive a bordo de la nave minera USG Ishimura usando herramientas de ingeniería contra los Necromorfos."
+            },
+            {
+                title: "Real War",
+                genre: "Estrategia en Tiempo Real • Bélico",
+                category: "Estrategia",
+                img: "https://upload.wikimedia.org/wikipedia/en/c/c0/Real_War_video_game_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+                url: "https://download1588.mediafire.com/yepym7oz31qg9ZoZjBSHXp7LhxnrxifCoa-ceIei5wf32GPdaMqI4_bYDUkl4xUbdzVNzOfOnCnRJcfAlzgFWURxL3ERPpFPbypJo7OXPIaGbV_6908SulZKP5JLtu7XRibRXVsIvvKsU7rGAw7xrOxXewGpsV2NCTuEOJVAsZgi/48a6p1lk1r4oxk4/REAL_WR_RPK_SPA.rar",
+                desc: "Gestiona fuerzas terrestres, aéreas y navales modernas en conflictos militares globales."
+            },
+            {
+                title: "Star Wars: Galactic Battlegrounds",
+                genre: "Estrategia en Tiempo Real • Star Wars",
+                category: "Estrategia",
+                img: "https://upload.wikimedia.org/wikipedia/en/5/58/Swgbbox.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+                url: "https://download2392.mediafire.com/4ghx577su8jgHLM5lyb5yfJn3Mqh4-rXmLXgLPPb-nDOGPb8icG9rv8Y_YSSiV4TP76hgI--RtNzGiPAeJayQsUai4Alldfi25ZMSodG3sMai0zky4db2hecGIRyOouYCnLue8O_3Xx7ZeG1OLS4AUFdpGtVdQKPmP9XHr1DUuUZ/a1m2dkpuoixvhtm/SW-GALAC-BATTGR-RPK_SPA.rar",
+                desc: "El motor de Age of Empires II llevado al universo Star Wars con Jedis, AT-ATs y naves espaciales."
+            },
+            {
+                title: "Guilty Gear Isuka",
+                genre: "Lucha • Arcade • Anime",
+                category: "Terror",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzHFLNio4wNzHXBXpkW6Hw7I572FQCjkLvyowQYdLczw&s=10",
+                url: "https://download1531.mediafire.com/w4iogxmvwa7gTibCzh1X39K3iQ1yzZ0ab8lVuLNdkLwT9Ykh-WuYzC_zMGtDRzqraH0Jep0C2sWWpfKwMLlCzCOMoePflKTgeNBC8DrvVtnFyRe7OmamG8Kpn0VvDsFKXNyESL4eEjgMPgRtseUnzG58lGhFB_1bRc3vSTR1pQgegg/x8m7ruppn2if2mz/GUILT_GR_ISUKA.rar",
+                desc: "Combates frenéticos en 2D con rock pesado y batallas simultáneas de hasta cuatro luchadores."
+            },
+            {
+                title: "Colección Metal Slug",
+                genre: "Run and Gun • Arcade • Clásico",
+                category: "Shooter",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOJ5u4GJv9PsJ_n_-uK0fNT2gOKxRLn0tBCqvJPIufu9agZSJk352cj64&s=10",
+                url: "https://www.mediafire.com/file/eucxqrw4c3kmded/MET_SLG_PC_COLLECT.rar/file?action=check",
+                desc: "Reúne los clásicos arcade de acción lateral de SNK con armas pesadas, tanques y humor."
+            },
+            {
+                title: "The House of the Dead 2",
+                genre: "Arcade • Shooter • Terror",
+                category: "Terror",
+                img: "https://upload.wikimedia.org/wikipedia/en/f/f7/House_Of_The_Dead_2%2C_Thelogo.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+                url: "https://download1078.mediafire.com/1r3kt7mwm5lgBoaYLRLYNmu610U8PsJtcdImUaLVgOATd3GwrNNYuvvAkE5P3KbOaMzFs15-RrpwDeNc7OMMq2sNjHGFJqGtInY-2kMAMncDlwRf69MOWDmmR1nuvAM59uxsmhRmhvgeLoHXqSuUUO6K0Zy7R_D2snNhi5MTdhs/qx26fesy2imcoqf/THE_HOS_DED2_RPK_EURO_ENG_SPA.rar",
+                desc: "Regresa a Venecia para detener un nuevo brote biológico en esta secuela arcade inolvidable."
+            },
+            {
+                title: "The House of the Dead III",
+                genre: "Arcade • Shooter • Terror",
+                category: "Terror",
+                img: "https://m.media-amazon.com/images/I/51P35+xgIGL.jpg",
+                url: "https://download2282.mediafire.com/aqnkqs1vthcgO0TiZ2I1KiFSnH6qIrM_7GsRP7nnHYUWhsw38Ob_PVGKmW84bqUYTPBsR705G_7BP4APRw91SCtajBDFvyfdp5cjMNdmFYWRObWaR1ZAsTerETzwlQD2L6sZlDWLGD__L7u-eLT5IisOVuhpUFTR4l1wKKe8sTDt/ko6zo0phy5b2ul5/THE_HOS_DED3_RPK_MULTI4.rar",
+                desc: "Armado con una escopeta táctica, explora unas instalaciones abandonadas llenas de mutantes."
+            },
+            {
+                title: "Prey",
+                genre: "Shooter • Ciencia Ficción • Acción",
+                category: "Shooter",
+                img: "https://m.media-amazon.com/images/I/71XNWNj4SCL._AC_UF1000,1000_QL80_.jpg",
+                url: "https://www.mediafire.com/file/6nvs40xkp01v3i9/PR3Y_RPK_MULTI5.rar/file?action=check",
+                desc: "Un joven mecánico cheroqui es abducido por una gigantesca nave alienígena viviente y debe usar poderes espirituales y armas orgánicas para rescatar a su familia."
+            },
+            {
+                title: "X-Men Origins: Wolverine Uncaged Edition",
+                genre: "Acción • Hack and Slash • Aventura",
+                category: "Acción",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRn0gGU5RaQ0n1fhmwLZJquzPZASglIsIrDum9WRo2BXA&s=10",
+                url: "https://www.mediafire.com/file/jt3p1wcgg24xvol/XMEN_ORIG_WOLVRN_ISO_MULTI4.rar/file?action=check",
+                desc: "Vive los violentos orígenes de Logan en esta versión sin censura cargada de combates viscerales, garras de adamantium y regeneración en tiempo real."
+            },
+            {
+                title: "Crysis",
+                genre: "Shooter • Ciencia Ficción • Mundo Abierto",
+                category: "Shooter",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc8LnMedz27aKis3uYAM-I2OIvNcLY3JQAMn00K_S4tA&s=10",
+                url: "https://www.mediafire.com/file/6r979vqu2o5o9kt/CRYSlS_RPK_ENG_SPA.rar/file?action=check",
+                desc: "Enfrenta fuerzas norcoreanas y una amenaza alienígena en una isla tropical equipado con el avanzado Nanotraje que otorga fuerza, velocidad e invisibilidad."
+            },
+            {
+                title: "Real War",
+                genre: "Estrategia • Militar • Tiempo Real",
+                category: "Estrategia",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWZ7tM6bwZIZIWVH8gFADaYwd6RljEuzP8fXjWce15FQ&s=10",
+                url: "https://download1588.mediafire.com/uv0oh9p5jjggVVwp9ERJZ9x4CPTmM4nC7V6b5Mp7kUE8lOfxotUniTCgof5los6qBmEqjUDLiWzF2lql9mjFkMSu8ENBR7KXgVIwxp4eQaH7Sk1hKBSt_mFFANvqbpQ3NBXYOpYCOqILOPw5LIkdnYSqVGWfdXD7WwNINhrqE9df/48a6p1lk1r4oxk4/REAL_WR_RPK_SPA.rar",
+                desc: "Comanda las fuerzas armadas de Estados Unidos o una coalición terrorista internacional en intensas batallas tácticas modernas por tierra, mar y aire."
+            },
+            {
+                title: "Alter Ego: Dark Adventure",
+                genre: "Aventura Gráfica • Misterio • Point & Click",
+                category: "Aventura",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUPuqxdqqIuq95BJopqPz89nJqvvoJUXEAf3RLxQqieg&s=10",
+                url: "https://www.mediafire.com/file/gvp4iprv2ktfgi4/ALTER_EG0_DRK_ADVN_RPK_ENG_SPA.rar/file?action=check",
+                desc: "Investiga una serie de macabros asesinatos ocurridos en la Inglaterra victoriana alternando entre dos protagonistas con pasados oscuros."
+            },
+            {
+                title: "Chronicles of Mystery: The Tree of Life",
+                genre: "Aventura Gráfica • Puzles • Misterio",
+                category: "Aventura",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0S3yqwsp9YoBvxSzHOWolrgt42VZP8s1TqHraAFq2qg&s=10",
+                url: "https://www.mediafire.com/file/w4ttfpejyfbngvi/CHRON_MYST_TREE_LIFE_RPK_ENG_SPA.rar/file?action=check",
+                desc: "Acompaña a la joven arqueóloga Sylvie Leroux en una búsqueda por Europa y Egipto para descubrir el secreto de la inmortalidad."
+            },
+            {
+                title: "Torrente 3: El Protector",
+                genre: "Acción • Comedia • Tercera Persona",
+                category: "Acción",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC70JPbczzYqpmHjkwdBPv7H06oN_Bz5lMt1LKdSK50A&s=10",
+                url: "https://download1501.mediafire.com/4br9tpz0fuhglCg7mjrsvNeGsooltGWTMUCjtUkHba_NyRh_9FTD2hBUqIAeNeZX1iaUncugD6lFgyt5UHi-RE-4IWvzcTj-wkXrYfIDdZEKkeMuclQ59QAHJ9FEUFrZNM8R9QC8afUWqMiwS3XQujeGzUUntroOPcegwyv4ALs/v871fpj50c158fo/TORREN3_PROTC_RPK_SPA.rar",
+                desc: "Ponte en la piel del irreverente expolicía José Luis Torrente para proteger a una eurodiputada en una misión llena de humor absurdo y tiroteos en Madrid."
+            },
+            {
+                title: "Spider-Man: The Movie",
+                genre: "Acción • Superhéroes • Aventura",
+                category: "Acción",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQaa8tZ9w5AHd8XQ2hKoTDG6Su3dXjE5CkNi86oJgLWg&s=10",
+                url: "https://www.mediafire.com/file/mv0lq95bejrt437/SPIDRMN_TMOV_RPK_ENG.rar/file?action=check",
+                desc: "Balancéate entre los rascacielos de Nueva York siguiendo la trama de la primera película y enfréntate al Duende Verde y otros villanos clásicos."
+            },
+            {
+                title: "Inquisitor",
+                genre: "RPG • Fantasía Oscura • Isométrico",
+                category: "RPG",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0WajNf5OMmK3lvh2GT0VZRNPSI8FsGcCcVOQKeG_s_A&s=10",
+                url: "https://www.mediafire.com/file/mbmq7chpl4t10sy/INQUSTR_RPK_SPA.rar/file?action=check",
+                desc: "Investiga herejías, interroga sospechosos y combate fuerzas demoníacas en un sombrío mundo medieval inspirado en los juegos de rol clásicos."
+            },
+            {
+                title: "Resident Evil 5",
+                genre: "Survival Horror • Acción • Cooperativo",
+                category: "Acción",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSqA7rqm3I3-6XRBte_NTHIUoYrKIuNhF0aBBeK0t6cg&s=10",
+                url: "https://www.mediafire.com/file/ap4xn1kcqjxrmj8/RE5_RPK_MULTI9.rar/file?action=check",
+                desc: "Chris Redfield y Sheva Alomar viajan a África para investigar una amenaza bioterrorista que transforma a los habitantes en criaturas extremadamente agresivas."
+            },
+            {
+                title: "Shadow Company: Left For Dead",
+                genre: "Estrategia • Táctica • Tiempo Real",
+                category: "Estrategia",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX7FFp_bFHcsfji68wK2brU_oFUD25twtPAVxS1J5cCQ&s=10",
+                url: "https://download1531.mediafire.com/112t9zqngzlghG5kdYalPCL6zaHd1yWNgOv4IGAx-rGNzZdJUKhuNWmzCxsf-KPThnFNz_FJbBg-KN8lA_Ig9FzlymqbXdYLYFqmGEl1zS6pI9oXa8KVnPuAZO9BPtoP4wPaCXGHyxmk4nUC1BGTm_HzLkdlwnL5rjoj0DvrUpEmIQ/2v7hi6d6o53jlpa/SHADW_COMPNY_RPK_ENG.rar",
+                desc: "Dirige un escuadrón de mercenarios de élite traicionados en territorio enemigo, utilizando sigilo, explosivos y tácticas militares para sobrevivir."
+            },
+            {
+                title: "Batman: The Movie",
+                genre: "Acción • Plataformas • Retro",
+                category: "Acción",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLXOkU448KtdgxDWEh41bluPhOmivX7xvvDDCi709q3w&s=10",
+                url: "https://download1339.mediafire.com/g5jx06z8vxqgmrn5xzaRpyPcRna_Nnv0SdNRr5WrjhmtEyY5-yjp3Olav8z_OvAPZW8obEou3bbeYFgWgPlQqfyBMHo9S_GC7Mbs6DHw8TYEwMv83nl05BklRkZZAfILA6r_3lnZ1u0lTBh3qqcO0yNmi2iyzozDOW8vWLPQIk3OWg/7nhgoqzujc1iblx/BATMANTM_RPK_ENG.rar",
+                desc: "Clásico juego de acción basado en la película de 1989 donde deberás recorrer Gotham, conducir el Batmóvil y detener los planes del Joker."
+            },
+            {
+                title: "FreakOut: Extreme Freeride",
+                genre: "Deportes • Esquí • Extremo",
+                category: "Deportes",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNaeX28D0aRhzkIOYUdevbiteLMlPJXtWsflf881FNaQ&s=10",
+                url: "https://download1580.mediafire.com/nllvynnstfyg-6NBhRwO6GKfGduQgzm1GKpZSnWrtZ6l4qFgpPYTw9jRv2nGFqraYeVv2A-7GkgXEVxC03SG2_aJ3Urgaor4PN4c6IcyVzJEn8-X1fWHP_JXfqMirdUGfPjzQ0EN6oiU4ibtbaKC-cZaBqw-GipJV1SsF0wfpc8C/4ahgjxp5m1w92tk/FREAKOUT_EXT_FRE_ISO_MULTI5.rar",
+                desc: "Desciende por montañas escarpadas realizando acrobacias aéreas vertiginosas, saltos imposibles y trucos extremos sobre esquíes."
+            },
+            {
+                title: "Warhammer 40.000: Fire Warrior",
+                genre: "Shooter • Ciencia Ficción • Acción",
+                category: "Shooter",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSS4j1PoakDyP0V7VWNkQInw05EfGa9C8PEDLBPpGtTQ&s=10",
+                url: "https://www.mediafire.com/file/zhlwxfy7plezpd6/WH40K_FIR3_WARR_ISO_MULTI.rar/file?action=check",
+                desc: "Lucha como un joven guerrero del Imperio Tau en medio de una brutal guerra galáctica contra el Imperio de la Humanidad y las fuerzas del Caos."
+            },
+            {
+                title: "James Bond 007: Nightfire",
+                genre: "Shooter • Espionaje • Acción",
+                category: "Shooter",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKM5gnZ5cZbgi5MV1ikVQZ-EaMMrCApXPGltJvQP6UqQ&s=10",
+                url: "https://www.mediafire.com/file/clmzu2ropc9oxbk/JAMS_BND_07_NIGHT_RPK_SPA.rar/file?action=check",
+                desc: "Encarna al agente secreto 007 en misiones alrededor del mundo utilizando gadgets de última tecnología y armas sofisticadas para frustrar un complot espacial."
+            },
+            {
+                title: "Blur",
+                genre: "Carreras • Arcade • Combate Vehicular",
+                category: "Carreras",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcQLyUoShl959pcAeq4WNvScT2snNl-rsOMoCfFqY2ZQ&s=10",
+                url: "https://www.mediafire.com/file/36104flhrcsoi2n/BLUXR_RPK_SPA.rar/file?action=check",
+                desc: "Compite en frenéticas carreras callejeras con autos reales mientras recoges potenciadores de energía para atacar a tus rivales y defenderte."
+            },
+            {
+                title: "Speed Busters",
+                genre: "Carreras • Arcade • Acción",
+                category: "Carreras",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSP-pA39v5dXHiD5dPri7mVxd75F8B8GSuevelVv0MbSg&s=10",
+                url: "https://download1589.mediafire.com/urseos3t5gcgFXIp-ig34D0Sh64nw6c55wIQOU4ic4SiNnYkGv6mDld-lqJDJA-faIHuk909GIc6dcQ9fbSRMvPxeceR4NjIu9xFRgkCCHIF4XkkcXd2fWMSrkRUQmqXGME-KmqW5pz93KVgQQzMfAe4BHBV1CBfveuRbgZ2IGjEUw/tc5njc4ohgn36oj/SPEED_BVST3RS_RPK_SPA.rar",
+                desc: "Disfruta de carreras arcade llenas de adrenalina en circuitos extravagantes con atajos ocultos, saltos gigantes y persecuciones policiales."
+            },
+            {
+                title: "Speed Haste",
+                genre: "Carreras • Arcade • Retro",
+                category: "Carreras",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReArNGmCTHwnvzVJEDAbPkQpagQZLvCwescSRRMJSGKQ&s=10",
+                url: "https://download848.mediafire.com/wpzpn5mu6qggqQ-mgPlppRlXijs-j-9kBaMQToFzLhEB-9Yans7l8TxVnXGHvEpsh65pxlTjFVtHMdC-t9L3MWMcN_vu8pHCk4J2nZHHsmYKK4Dx6S7DiRkYlBwpMU2Eyh61yyIKDCH-8-eiHb3udV2HwR3RLiOduiZQ88Wt1hbIHA/iyxa43g3205x12e/SPEEDHASTE_RPK_ENG.rar",
+                desc: "Elige entre coches de Fórmula 1 o deportivos stock car y compite a toda velocidad contra el reloj y tus oponentes en pistas clásicas."
+            },
+            {
+                title: "Grand Theft Auto: San Andreas",
+                genre: "Acción • Mundo Abierto • Aventura",
+                category: "Acción",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG8gRO_736ecgnAnRGqec8FuyZaqdTvAmuiZjyp0qcfQ&s=10",
+                url: "https://www.mediafire.com/file/4guj1y3rvy4e7oh/GTASA_RPK_MULT5.rar/file?action=check",
+                desc: "Regresa a Los Santos con Carl 'CJ' Johnson para recuperar el control de su barrio, explorar tres grandes ciudades y construir un imperio criminal."
+            },
+            {
+                title: "Disciples II: Dark Prophecy",
+                genre: "Estrategia • Turnos • Fantasía Oscura",
+                category: "Estrategia",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ23rDdnbxJmkEoptJIbQCNSn5j3eIMnYu2rDejgQOUoQ&s=10",
+                url: "https://www.mediafire.com/file/7m4tpxvqg5kfj2d/DISCPLS2_GALL_RETRN_RPK_SPA.rar/file?action=check",
+                desc: "Expande tu reino, lanza poderosos hechizos y lidera ejércitos en batallas tácticas por turnos dentro de un mundo gótico en guerra."
+            },
+            {
+                title: "Project Eden",
+                genre: "Acción • Puzles • Ciencia Ficción",
+                category: "Aventura",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtzg3TgHVuxVFfLjc_swLnwARnNoTyB_4DO-HGA5kN9Q&s=10",
+                url: "https://download853.mediafire.com/o4w5b0fdlnggXQD4jSezYg4S4Kdwc7GRCcopja9_G9ZFED8D4UD_t0xq7MD5BPJ1vf2ThaqIB7Wi5Gl47FpxgoCOEOhaS0l2v2-U5QJypLGap1SU54jR_KKwvZSDpfK44NFA1bVL_0hrnM3lgVQ9DWlDOwvvC-JhEa76kahhPsLY3A/19jur9a64gw9uv5/PROJ_EDN_RPK_MULTI5.rar",
+                desc: "Controla a un equipo de cuatro agentes especiales que descienden a los niveles inferiores de una megaciudad futurista para resolver una crisis tecnológica."
+            },
+            {
+                title: "MechWarrior 3",
+                genre: "Simulación • Mechas • Acción",
+                category: "Simulación",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhFh9qJF5hf1NAzXSYCw8E715llr6ghvLJj2OKmG0q5g&s=10",
+                url: "https://download1474.mediafire.com/3t67irl5yargDPS05UVuqqxVnOm5Vs4EOTxpPR27SK1azXm4uoa5Wl7SZpTDKdXKjrIV2O2S5DHGSNv3hf6ABxbyTz0glfx-sro-fLYzLhR_YqR9Y8_4HxfE8c9Kv_683AViDEOBG8bE4e7KfSa35O0epi08Ug9MrIL-u_6zPej6RQ/zip6fd1nod7ug1h/MECH_WAR3_RPK_ENG.rar",
+                desc: "Pilota gigantescos robots de combate BattleMechs personalizables en campañas tácticas dentro del universo de BattleTech."
+            },
+            {
+                title: "Warcraft: Orcs & Humans",
+                genre: "Estrategia • Fantasía • Tiempo Real",
+                category: "Estrategia",
+                img: "https://upload.wikimedia.org/wikipedia/en/9/9c/Warcraft_-_Orcs_%26_Humans_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+                url: "https://download1321.mediafire.com/ilohahelyv5gvQOqDZPbJTCGr8z5hmIAYtN9QQVFrIxcA3Gip8T1VNliKOTSthWt8AkkvPrVTJKboCn_DpFZaOkNLtAdnquKVfBQZnOGYoKOA048zrjJqyNxwuOoUidwTbvUUtotrDzL8W0I6W9qs7R0NY_zsJP5yAFd9wvP/yh3e6xc1jzuzqq8/WARCRFT_RPK_SPA.rar",
+                desc: "El título clásico que inició la leyenda: gestiona recursos, construye bases y comanda los ejércitos de Humanos u Orcos por el control de Azeroth."
+            },
+            {
+                title: "Warcraft Trilogy",
+                genre: "Estrategia • Fantasía • Colección",
+                category: "Estrategia",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxkIUrjyx-gv2ngxh2YzEgnfTSHvIjBRs0tCu6n3iFNA&s",
+                url: "https://www.mediafire.com/file/bvna1wiey0fx7c4/WARCRFT-TRI_RPK_SPA.rar/file?action=check",
+                desc: "Recopilación épica que reúne las tres entregas clásicas de estrategia en tiempo real que definieron el conflicto entre la Alianza y la Horda."
+            },
+            {
+                title: "Toonstruck",
+                genre: "Aventura Gráfica • Comedia • Point & Click",
+                category: "Aventura",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFqAefaznigm1eJiayYvfRkXk2JrcdVgdizc5mHy6HmA&s=10",
+                url: "https://download1588.mediafire.com/s7zdieo9w48gSO39rQRpt3JcvborBTZZX4cpcJZBCJgJ6qzSvyfkVyjruWsApnVdKrqVTF-rPWkZBvicLTHpNxo2HprJIu7cxTpVDmqFvS5PROxvFh8QkU28UJj2mPwEoEYOSZaa_xolQR-a3pYeVyvZn7DJRx9VwCFOl2jDA9-Y2Q/qhy94ar3gs08oo7/TOONSTRK_CD1_SPA.rar",
+                desc: "Un dibujante interpretado por Christopher Lloyd queda atrapado dentro de su propio mundo de dibujos animados y debe resolver ingeniosos puzles para escapar."
+            }
+        ];
 
-<!-- =========================================================
-             JUEGO 16:Shellshock 2: Blood Trails========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/0/0f/Shellshock_2.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Shellshock 2: Blood Trails</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/mn8wbznpk73u0j2/SHELLSHK2_ISO_MULTI5.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        /* =========================================================
+           ESTADO DE LA APLICACIÓN
+           ========================================================= */
+        let selectedConsoleId = 'PC';
+        let filteredGames = [...GAMES];
+        let currentIndex = 0;
+        let activeHostFilter = 'ALL';
 
- <!-- =========================================================
-             JUEGO 16:Moonstone: A Hard Days Knight========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/5/5d/Moonstone_cover.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Moonstone: A Hard Days Knight</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download1526.mediafire.com/naxy2f2rwnlgRDbadu0duQ5_skNGCzKuNXWecrIn95rvRLqAQyccV8nX2zXLw4b4Olbkh-zZ4tumEax_Fyirkpz_PVXzvj6kkzZtidV-4oF-ftBp83InANIqcGjtupLzXoINHBREounOQq8AK9awxDWjwiOpx0aCSPuA-3vTValkjgQ/k4wsca3444q9udi/MOONSTONE_RPK_ENG.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function init() {
+            if (isAuthenticated()) {
+                unlockAccess();
+            } else {
+                setTimeout(() => document.getElementById('accessKeyInput').focus(), 50);
+            }
 
- <!-- =========================================================
-             JUEGO 16:Age of Empires III========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/9/9b/Aoeiii-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Age of Empires III</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download1529.mediafire.com/3lm3upij2zagq5CHAfSHAIAp-0VkOiC57Old8eMR66U_7i529pNZ-vIkHjeCF7IkHaVa5HmEDxe3fTCB1ZFI5efY5VE6nMIES0gtOvBlQuESKvaKgfzIJaj8SqoW4NzfdkvxzsTob19YS92mBaK_XXO3TfwbjtBalcAdGctvRDpVzQ/ls1wdlg149q3b2a/AOE3_EXP1_TWC_ISO_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+            renderConsoleCards();
+            renderPlatformTabs();
+            updateBackground(CONSOLES[0].bg);
+            startClock();
+        }
 
+        function startClock() {
+            const update = () => {
+                const now = new Date();
+                const h = String(now.getHours()).padStart(2, '0');
+                const m = String(now.getMinutes()).padStart(2, '0');
+                document.getElementById('clockDisplay').textContent = `${h}:${m}`;
+            };
+            update();
+            setInterval(update, 15000);
+        }
 
- <!-- =========================================================
-             JUEGO 16:A Vampyre Story========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/M/MV5BMzdhM2RhNDYtZTAyNC00MThjLWFhYWQtZWI0YWRkYTY2MTIyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Vampyre Story</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/vbpk29j6mkf72uo/A_VAMPlR3_STORY_RPK_SPA.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function renderConsoleCards() {
+            const container = document.getElementById('consolesCarousel');
+            container.innerHTML = '';
 
+            CONSOLES.forEach((c) => {
+                const card = document.createElement('div');
+                card.className = `console-card ${c.id === selectedConsoleId ? 'active' : ''}`;
+                card.style.backgroundImage = `url('${c.bg}')`;
+                card.innerHTML = `
+                    <span class="console-card-badge">${c.badge}</span>
+                    <div class="console-card-content">
+                        <div class="console-card-logo">${c.name}</div>
+                        <div class="console-card-sub">${c.sub}</div>
+                    </div>
+                `;
+                card.onmouseenter = () => {
+                    selectedConsoleId = c.id;
+                    updateBackground(c.bg);
+                    document.querySelectorAll('.console-card').forEach(el => el.classList.remove('active'));
+                    card.classList.add('active');
+                };
+                card.onclick = () => openLauncher(c.id);
+                container.appendChild(card);
+            });
+        }
 
- <!-- =========================================================
-             JUEGO 16:Los Autos Locos / Wacky Races========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrLMRz8VQtdHYnQ33wG_zOnP-GU_QeZgGuvHwSTd6lWS1PV9LVFmvkS4v8&s=10" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Los Autos Locos / Wacky Races</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download1500.mediafire.com/zuhjxu58cmrgmJpkF5LDeOcsrBFmef4jzLTw6PDrgWrq7ro_xdmczhi3hgI2-MbJuRJgVgMZL58cSlMuO9Q3nQcP4JwUDwtmFEGs4q1MQoeBXHlbyuzK7YAajMyd2PENHtQceraqtiwWKH-YNkT5nK77F0x1-PYucA7yEaTAJ-k/8a1rmw8crwlhr8n/LOS_AUTS_L0C0S_RPK_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
-   
- <!-- =========================================================
-             JUEGO 16: Driv3r========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1CxdaXH1eW8DgnEBTpV2w9nirDdF3jwIOkX49dwngF851wzLodTeApLo&s=10" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Driv3r</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/k9hktidna4cqwl9/DRV3R3_ISO_MULTI.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function scrollConsoles(dir) {
+            const carousel = document.getElementById('consolesCarousel');
+            carousel.scrollBy({ left: dir * 320, behavior: 'smooth' });
+        }
 
- <!-- =========================================================
-             JUEGO 16:Primitive Wars========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5jSKNSPaP0X_OpzsPMo9Fz4EWZDP8jxDE_xTjqCGI2CyCmUoAinThWiU&s=10" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Primitive Wars</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download938.mediafire.com/q62he1gl1odgvYn25-krbmxHUCjeffhrwNrBOV3da1Jss1MkQwfGwoa4-nqL0oWk-F2dwbCZScwTKWPbYg9Y0kSah9IlcG658tNnrLQbyZD8NgDcvNNPa6C5evSVYVwULAKYbEypoZDYXTuALTH6pCrwPXSDgfbdNx-JqR1K393f/pkkpnvqi5sull3z/PRIMITlVE_WARS_RPK_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
-  
- <!-- =========================================================
-             JUEGO 16:SWAT 4========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/M/MV5BNTE2ZjY0M2MtNmQxOC00ODVjLWE5NjEtODNjM2FkMGE0NTEzXkEyXkFqcGc@._V1_.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>SWAT 4</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download1587.mediafire.com/oiqk84el9fxgBQJl1AfoeBoDfW0tckNNrK8ODICsPQ3Lbgx0BqfY5co-L8nnxZ5WKdsvhTkmjqTuZDBEq1ap8yPY8WUupghbTaZWCmeT-IYbuPS78IeJBm_7zgWd-pWvRej-beXPOxctNRPlSmdjt5QgyGnbC84DinLO0iGyt-M/mx0ip7am9vgkim1/SWAT4_CD1_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
- <!-- =========================================================
-             JUEGO 16: Rogue Trooper========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://resizing.flixster.com/0aMlNQaXaHlGzQoVbFfxZDDceG0=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2VhNDI1YjNiLTM0NDMtNGMwYS05YjJkLWRkOTM0YmMwNGY3OC5qcGc=" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Rogue Trooper</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/s8f09wmdzpx4kdo/ROGUE_TR0PR_RPK_SPA.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
- <!-- =========================================================
-             JUEGO 16: Sega Rally 2r========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/M/MV5BMjJmZWI3NzYtN2FjZC00ZDc2LWJiYTAtNmI4MzJiMzQ5MDViXkEyXkFqcGc@._V1_.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Sega Rally 2</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download843.mediafire.com/hsr0fi7bqiugHy4SUKucjYyFJiSyYWFLdiTniupSm6nroV0xGjSI8wBu_98RmTm2eeTO5GC8I6vLR6u2gnpAETX19DmMDyNYXJ-aJuwbPQDC0mmIlru-yT7PPUnJCTjml8JV2pmrfYfse_kRN4K_xPX1DVxRZBrM-v3rFJWO90ESKA/6rhgj94jfp5f6tv/SEGA_RLLY2_FX_RPK_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function openSelectedConsole() {
+            openLauncher(selectedConsoleId);
+        }
 
-     <!-- =========================================================
-             JUEGO 16:Sega Rally Championship========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/M/MV5BYjgyMzZjYmItNGU2Mi00ODdhLWJiODgtNjg1MDdjMmQ1NjRjXkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Sega Rally Championship</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download1523.mediafire.com/h4pg6n99u2fg7LyQJfq3J86g1RGbTlN3-WpeqSgS5Pap7p-yQG9lULQuX0RcZDcxER6iQFs1W4r-veDh_sPjC1-VYDZKiEobuYscVAx3J86PM6qgDSykiic0ZhgrfXcVEPhCbe2dOgOwDhPnId2J85p2KV7d1xcLO6ZI68NFWWyfNg/1r7m0gxpmopv54v/SEGA_RLLY_CHAMP1_RPK_ENG.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
-<!-- =========================================================
-             JUEGO 16: Crysis========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://store-images.s-microsoft.com/image/apps.45694.13516890788050356.096e7420-fef8-4a4c-8826-07af663e8108.8b630e6a-9fcb-47e5-9509-e88f3632dbd7" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Crysis</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/6r979vqu2o5o9kt/CRYSlS_RPK_ENG_SPA.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function showConsoleSelector() {
+            document.getElementById('launcher-screen').classList.add('hidden');
+            document.getElementById('console-selector-screen').classList.remove('hidden');
+        }
 
-<!-- =========================================================
-             JUEGO 16: Titan Quest========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/1/1c/Titan_Quest.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Titan Quest</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/kp5a2lr816xbbfl/TITAN_QST_RPK_MULT4.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function renderPlatformTabs() {
+            const tabs = document.getElementById('platformTabs');
+            tabs.innerHTML = '';
+            CONSOLES.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'platform-tab';
+                btn.dataset.id = c.id;
+                btn.textContent = c.name;
+                btn.onclick = () => openLauncher(c.id);
+                tabs.appendChild(btn);
+            });
+        }
 
-<!-- =========================================================
-             JUEGO 16: Dead Space========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/I/81PieoQrBhL.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Dead Space</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/6sonrlizx5kuft2/DEAD_SPC_ISO_ENG_SPA.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function openLauncher(consoleId) {
+            selectedConsoleId = consoleId;
+            document.getElementById('console-selector-screen').classList.add('hidden');
+            document.getElementById('launcher-screen').classList.remove('hidden');
 
-<!-- =========================================================
-             JUEGO 16: Real War========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/c/c0/Real_War_video_game_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Real War</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download1588.mediafire.com/yepym7oz31qg9ZoZjBSHXp7LhxnrxifCoa-ceIei5wf32GPdaMqI4_bYDUkl4xUbdzVNzOfOnCnRJcfAlzgFWURxL3ERPpFPbypJo7OXPIaGbV_6908SulZKP5JLtu7XRibRXVsIvvKsU7rGAw7xrOxXewGpsV2NCTuEOJVAsZgi/48a6p1lk1r4oxk4/REAL_WR_RPK_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+            document.querySelectorAll('.platform-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.id === consoleId);
+            });
 
-<!-- =========================================================
-             JUEGO 16: Star Wars: Galactic Battlegrounds========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/5/58/Swgbbox.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Star Wars: Galactic Battlegrounds</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download2392.mediafire.com/4ghx577su8jgHLM5lyb5yfJn3Mqh4-rXmLXgLPPb-nDOGPb8icG9rv8Y_YSSiV4TP76hgI--RtNzGiPAeJayQsUai4Alldfi25ZMSodG3sMai0zky4db2hecGIRyOouYCnLue8O_3Xx7ZeG1OLS4AUFdpGtVdQKPmP9XHr1DUuUZ/a1m2dkpuoixvhtm/SW-GALAC-BATTGR-RPK_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+            const genreSelect = document.getElementById('genreFilter');
+            if (consoleId === 'SHOOTER') genreSelect.value = 'Shooter';
+            else if (consoleId === 'ESTRATEGIA') genreSelect.value = 'Estrategia';
+            else if (consoleId === 'CARRERAS') genreSelect.value = 'Carreras';
+            else if (consoleId === 'TERROR') genreSelect.value = 'Terror';
+            else genreSelect.value = 'ALL';
 
-<!-- =========================================================
-             JUEGO 16: Guilty Gear Isuka========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzHFLNio4wNzHXBXpkW6Hw7I572FQCjkLvyowQYdLczw&s=10" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Guilty Gear Isuka</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download1531.mediafire.com/w4iogxmvwa7gTibCzh1X39K3iQ1yzZ0ab8lVuLNdkLwT9Ykh-WuYzC_zMGtDRzqraH0Jep0C2sWWpfKwMLlCzCOMoePflKTgeNBC8DrvVtnFyRe7OmamG8Kpn0VvDsFKXNyESL4eEjgMPgRtseUnzG58lGhFB_1bRc3vSTR1pQgegg/x8m7ruppn2if2mz/GUILT_GR_ISUKA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+            applyFilters();
+        }
 
-<!-- =========================================================
-             JUEGO 16: Colección Metal Slug========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOJ5u4GJv9PsJ_n_-uK0fNT2gOKxRLn0tBCqvJPIufu9agZSJk352cj64&s=10" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>Colección Metal Slug</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://www.mediafire.com/file/eucxqrw4c3kmded/MET_SLG_PC_COLLECT.rar/file?action=check" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function filterByHost(host) {
+            activeHostFilter = host;
+            applyFilters();
+        }
 
-<!-- =========================================================
-             JUEGO 16: the house of the dead 2========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://upload.wikimedia.org/wikipedia/en/f/f7/House_Of_The_Dead_2%2C_Thelogo.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>the house of the dead 2/h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download1078.mediafire.com/1r3kt7mwm5lgBoaYLRLYNmu610U8PsJtcdImUaLVgOATd3GwrNNYuvvAkE5P3KbOaMzFs15-RrpwDeNc7OMMq2sNjHGFJqGtInY-2kMAMncDlwRf69MOWDmmR1nuvAM59uxsmhRmhvgeLoHXqSuUUO6K0Zy7R_D2snNhi5MTdhs/qx26fesy2imcoqf/THE_HOS_DED2_RPK_EURO_ENG_SPA.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
-<!-- =========================================================
-             JUEGO 16: The House of the Dead III========================================== -->
-        <article class="juego-card">
-            <div class="imagen-contenedor">
-                <span class="etiqueta-pc">PC</span>
-                <img src="https://m.media-amazon.com/images/I/51P35+xgIGL.jpg" alt="Portada GTA Vice City">
-            </div>
-            <div class="juego-info">
-                <div>
-                    <h2>The House of the Dead III</h2>
-                    <p class="juego-genero">Acción • Mundo Abierto • Clásico</p>
-                </div>
-                <!-- REEMPLAZA EL "#" DENTRO DE href="#" CON TU LINK DE DESCARGA -->
-                <a href="https://download2282.mediafire.com/aqnkqs1vthcgO0TiZ2I1KiFSnH6qIrM_7GsRP7nnHYUWhsw38Ob_PVGKmW84bqUYTPBsR705G_7BP4APRw91SCtajBDFvyfdp5cjMNdmFYWRObWaR1ZAsTerETzwlQD2L6sZlDWLGD__L7u-eLT5IisOVuhpUFTR4l1wKKe8sTDt/ko6zo0phy5b2ul5/THE_HOS_DED3_RPK_MULTI4.rar" target="_blank" class="btn-descargar">⬇ Descargar</a>
-            </div>
-        </article>
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const genre = document.getElementById('genreFilter').value;
 
-    </main>
+            filteredGames = GAMES.filter(g => {
+                const matchesSearch = g.title.toLowerCase().includes(query) || g.genre.toLowerCase().includes(query);
+                const matchesGenre = genre === 'ALL' || g.category === genre;
+                const matchesHost = activeHostFilter === 'ALL' || g.url.toLowerCase().includes(activeHostFilter);
+                return matchesSearch && matchesGenre && matchesHost;
+            });
 
-    <!-- PIE DE PÁGINA -->
-    <footer>
-        <p>© 2025 Nairb Games - Catálogo PC. Todos los derechos reservados.</p>
-    </footer>
+            currentIndex = 0;
+            renderGamesShelf();
 
+            if (filteredGames.length > 0) {
+                selectGame(0);
+            } else {
+                document.getElementById('heroTitle').textContent = 'Sin resultados';
+                document.getElementById('heroGenre').textContent = 'Prueba con otra búsqueda o filtro';
+                document.getElementById('heroDesc').textContent = 'No se encontraron juegos que coincidan con tu búsqueda actual.';
+            }
+
+            document.getElementById('shelfCounter').textContent =
+                `Vistazo exclusivo • Mostrando ${filteredGames.length} de ${GAMES.length} juegos`;
+        }
+
+        function renderGamesShelf() {
+            const shelf = document.getElementById('gamesShelf');
+            shelf.innerHTML = '';
+
+            filteredGames.forEach((game, idx) => {
+                const tile = document.createElement('div');
+                tile.className = `game-tile ${idx === currentIndex ? 'selected' : ''}`;
+                tile.innerHTML = `
+                    <span class="tile-badge">PC</span>
+                    <img src="${game.img}" alt="${game.title}" loading="lazy">
+                    <div class="tile-title">${game.title}</div>
+                `;
+                tile.onmouseenter = () => selectGame(idx, false);
+                tile.onclick = () => selectGame(idx, true);
+                shelf.appendChild(tile);
+            });
+        }
+
+        function selectGame(index, scrollIntoView = true) {
+            if (!filteredGames[index]) return;
+            currentIndex = index;
+            const game = filteredGames[index];
+
+            document.getElementById('heroPlatformTag').textContent = `🖥️ PC GAMING • ${game.category.toUpperCase()}`;
+            document.getElementById('heroTitle').textContent = game.title;
+            document.getElementById('heroGenre').textContent = game.genre;
+            document.getElementById('heroDesc').textContent = game.desc;
+            document.getElementById('heroDownloadBtn').href = game.url;
+
+            document.getElementById('previewImg').src = game.img;
+            document.getElementById('coverImg').src = game.img;
+            updateBackground(game.img);
+
+            const isDrive = game.url.includes('drive.google');
+            document.getElementById('previewLabel').textContent = isDrive ? 'Servidor: Google Drive' : 'Servidor: MediaFire';
+            document.getElementById('statusText').textContent =
+                `Ficha #${index + 1} de ${filteredGames.length} • Enlace verificado listo para descargar.`;
+
+            const tiles = document.querySelectorAll('.game-tile');
+            tiles.forEach((t, i) => t.classList.toggle('selected', i === index));
+
+            if (scrollIntoView && tiles[index]) {
+                tiles[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        function updateBackground(imageUrl) {
+            document.getElementById('dynamicBg').style.backgroundImage = `url('${imageUrl}')`;
+        }
+
+        function setShelfView(mode) {
+            const shelf = document.getElementById('gamesShelf');
+            const btnH = document.getElementById('btnHorizontalView');
+            const btnG = document.getElementById('btnGridView');
+
+            if (mode === 'grid') {
+                shelf.classList.add('grid-mode');
+                btnG.classList.add('active');
+                btnH.classList.remove('active');
+            } else {
+                shelf.classList.remove('grid-mode');
+                btnH.classList.add('active');
+                btnG.classList.remove('active');
+            }
+        }
+
+        function selectRandomGame() {
+            if (filteredGames.length === 0) return;
+            const randomIdx = Math.floor(Math.random() * filteredGames.length);
+            selectGame(randomIdx, true);
+        }
+
+        function openDetailsModal() {
+            const game = filteredGames[currentIndex];
+            if (!game) return;
+            document.getElementById('modalCover').src = game.img;
+            document.getElementById('modalTitle').textContent = game.title;
+            document.getElementById('modalGenre').textContent = game.genre;
+            document.getElementById('modalDesc').textContent = game.desc;
+            document.getElementById('modalDownloadLink').href = game.url;
+            document.getElementById('modalHost').textContent =
+                game.url.includes('drive.google') ? 'Servidor: Google Drive' : 'Servidor: MediaFire';
+            document.getElementById('detailsModal').classList.add('open');
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('detailsModal').classList.remove('open');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!isAuthenticated()) return;
+            if (document.activeElement.tagName === 'INPUT') return;
+
+            const launcherVisible = !document.getElementById('launcher-screen').classList.contains('hidden');
+            if (!launcherVisible) {
+                if (e.key === 'ArrowRight') scrollConsoles(1);
+                if (e.key === 'ArrowLeft') scrollConsoles(-1);
+                if (e.key === 'Enter') openSelectedConsole();
+                return;
+            }
+
+            if (e.key === 'ArrowRight') {
+                const next = (currentIndex + 1) % filteredGames.length;
+                selectGame(next, true);
+            } else if (e.key === 'ArrowLeft') {
+                const prev = (currentIndex - 1 + filteredGames.length) % filteredGames.length;
+                selectGame(prev, true);
+            } else if (e.key === 'Enter') {
+                const game = filteredGames[currentIndex];
+                if (game) window.open(game.url, '_blank');
+            } else if (e.key === 'Escape') {
+                if (document.getElementById('detailsModal').classList.contains('open')) {
+                    closeDetailsModal();
+                } else {
+                    showConsoleSelector();
+                }
+            }
+        });
+
+        init();
+    </script>
 </body>
 </html>
